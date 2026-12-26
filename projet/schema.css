@@ -50,13 +50,13 @@
 }
 .wifi {
   left: 20.7%;
-  width: 24%;
+  width: 27.9%;
   color: var(--blue);
   background: repeating-linear-gradient(90deg, currentColor 0 1.15cqw, transparent 1.15cqw 1.8cqw);
 }
 .wire {
-  left: 55.3%;
-  width: 11.8%;
+  left: 51.4%;
+  width: 10.5%;
   color: var(--teal);
 }
 .link::before,
@@ -91,14 +91,88 @@
 }
 .inside {
   position: absolute;
-  left: 60.1%;
-  top: 19.65%;
+  left: 50%;
+  top: 19.5%;
   transform: translate(-50%, -50%);
-  white-space: nowrap;
-  font-size: clamp(11px, 2.12cqw, 23px);
+  font-size: clamp(12px, 2.45cqw, 27px);
+  font-weight: 750;
+  color: var(--blue);
   line-height: 1;
-  font-weight: 660;
-  color: #fff;
+}
+.inside span {
+  position: absolute;
+  left: calc(100% + 0.26em);
+  bottom: 0.07em;
+  font-size: 0.78em;
+  color: #35566a;
+  font-weight: 550;
+  white-space: nowrap;
+}
+@container (max-width: 430px) {
+  .inside span {
+    display: none;
+  }
+  .wifi span {
+    transform: translateX(-2.6cqw);
+  }
+  .wire span {
+    transform: translateX(-2.3cqw);
+    top: 3.4cqw;
+  }
+}
+.probe,
+.protocol::before {
+  display: grid;
+  place-items: center;
+  background: #ffda7c;
+  color: #693800;
+  border: 1px solid #bc7305;
+  border-radius: 50%;
+  font-weight: 780;
+  line-height: 1;
+}
+.probe {
+  position: absolute;
+  top: 60%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(11px, 2.1cqw, 23px);
+  width: 1.45em;
+  height: 1.45em;
+}
+.probe::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: max(1px, 0.26cqw);
+  height: 1.7cqw;
+  background: #bc7305;
+}
+.protocol {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #614214;
+  background: #fff7e2;
+  padding: 12px 20px;
+  font-size: 15px;
+  line-height: 1.42;
+}
+.protocol strong {
+  color: #623600;
+}
+.protocol::before {
+  content: '?';
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 760px) {
+  .protocol {
+    padding: 10px 12px;
+    font-size: 14px;
+    gap: 8px;
+  }
 }
 .link svg {
   width: 1.28em;

@@ -130,20 +130,29 @@
           <p class="simulation">Simulation · Aucune pompe connectée</p>
         </div>
         <p class="task">
-          Le boîtier Caléo serait logé <strong>à l’intérieur de la pompe à chaleur</strong>, sous son capot.
-          Il recevrait vos réglages par le Wi-Fi de la maison, sans passer par Internet. Un court câble le
-          relierait à la carte d’origine.
+          Le petit boîtier Caléo serait logé <strong>à l’intérieur de la pompe à chaleur</strong>, sous son
+          capot. Il recevrait vos réglages par le Wi-Fi de la maison, sans passer par Internet. Un court câble
+          le relierait au connecteur de commande de la pompe.
         </p>
         <div class="schema">
           <div class="garden" aria-hidden="true">
             <img src="projet/jardin.svg" width="1000" height="300" alt="" loading="lazy" />
             <noscript>
               <span class="display">28°</span>
-              <span class="inside">Sous le capot</span>
+              <span class="inside">Caléo<span> sous le capot</span></span>
               <div class="link wifi"><span>Wi-Fi</span></div>
               <div class="link wire"><span>Câble</span></div>
+              <span class="probe">?</span>
             </noscript>
           </div>
+          <noscript>
+            <div class="protocol">
+              <span
+                ><strong>Protocole à l’étude.</strong> Les messages à échanger avec la pompe restent à
+                identifier.</span
+              >
+            </div>
+          </noscript>
           <div class="walkthrough">
             <div role="status" aria-atomic="true">
               <h3>Et si on demandait 28&nbsp;°C&nbsp;?</h3>
@@ -161,8 +170,8 @@
           </div>
         </div>
         <p class="limits">
-          Vue en coupe simplifiée, sans indication de montage. L’emplacement exact sous le capot et la
-          réception du Wi-Fi à environ 30&nbsp;m de la maison <a href="#suite">restent à vérifier</a>.
+          Schéma non à l’échelle. Le connecteur réel, la place disponible et la réception Wi-Fi sous le capot,
+          à environ 30&nbsp;m de la maison, <a href="#suite">restent à vérifier</a>.
         </p>
         <div class="try-mobile">
           <p>
@@ -239,8 +248,9 @@
           <div>
             <h3>La communication avec la pompe</h3>
             <p>
-              Un réglage affiché à l’écran ne prouve pas que la pompe l’a accepté. Il reste à identifier les
-              messages échangés avec la commande, puis à les tester sur du matériel séparé.
+              Le câble transporte les messages, mais il faut encore comprendre le langage de la pompe : son
+              protocole. Comment lui demander 28&nbsp;°C et vérifier qu’elle a compris&nbsp;? Ces échanges
+              devront être testés sur du matériel séparé.
               <strong>Aucune des deux solutions n’est encore validée sur la pompe.</strong>
             </p>
           </div>

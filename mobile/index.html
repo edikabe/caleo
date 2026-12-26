@@ -2283,7 +2283,7 @@
               </div>
             </div>
           </div>
-          <p class="diagram-note">Simulation · Le boîtier Caléo serait placé à l’intérieur de la pompe. Cette vue simplifiée ne transmet aucune commande.</p>`,
+          <p class="diagram-note">Simulation · Le petit boîtier Caléo serait intégré à la pompe. Le connecteur est illustratif. Aucune commande réelle.</p>`,
         );
         const draw = caleoDiagram($('.schema'));
         const format = (t) => (t === null ? null : temp(t).replace(/,0$/, ''));
@@ -2302,17 +2302,17 @@
           if (snapshot.offline) {
             title.textContent = 'Téléphone hors ligne';
             text.textContent =
-              'Le téléphone ne reçoit plus de mesure. Le boîtier doit conserver la dernière consigne et continuer à dialoguer avec la carte par câble.';
+              'Le téléphone ne reçoit plus de mesure. Le boîtier doit conserver la dernière consigne et continuer à dialoguer avec la pompe par câble.';
           } else if (reading) {
             title.textContent = `Eau mesurée : ${snapshot.water} ${snapshot.unit}`;
             text.textContent =
-              'La mesure revient de la carte au boîtier Caléo, puis au téléphone par le Wi-Fi de la maison.';
+              'La mesure revient de la pompe au boîtier Caléo, puis au téléphone par le Wi-Fi de la maison.';
           } else {
             title.textContent = `Consigne validée : ${snapshot.target} ${snapshot.unit}`;
             text.textContent =
               draft !== null
                 ? `La modification à ${value(draft)} n’est pas encore validée. Le schéma montre le dernier réglage enregistré.`
-                : 'Le Wi-Fi transporte votre réglage jusqu’au boîtier Caléo. Sous le capot, un court câble relie le boîtier à la carte d’origine.';
+                : 'Le Wi-Fi transporte votre réglage jusqu’au boîtier Caléo. Sous le capot, un court câble relierait le boîtier au connecteur de la pompe.';
           }
           next.textContent = reading ? 'Voir la consigne' : 'Lire la mesure';
           next.onclick = () => explain(!reading);

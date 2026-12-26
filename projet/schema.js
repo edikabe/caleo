@@ -5,7 +5,7 @@ function caleoDiagram(diagram) {
     'beforeend',
     `
     <span class="display"></span>
-    <span class="inside">Sous le capot</span>
+    <span class="inside">Caléo<span> sous le capot</span></span>
     <div class="link wifi"><span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
         <path d="M2 8q10-8 20 0M5.5 12q6.5-5 13 0M9 16q3-2.5 6 0M12 19.5v.1" />
@@ -13,15 +13,19 @@ function caleoDiagram(diagram) {
       </svg> Wi-Fi
     </span></div>
     <div class="link wire"><span>Câble</span></div>
+    <span class="probe">?</span>
     <span class="packet"></span>`,
   );
   garden.insertAdjacentHTML(
     'afterend',
     `
+    <div class="protocol">
+      <span><strong>Protocole à l’étude.</strong> Nous cherchons encore quels messages envoyer à la pompe et comment lire ses réponses.</span>
+    </div>
     <div class="devices">
       <p><strong>Téléphone</strong><span id="telephone"></span></p>
       <p><strong>Boîtier Caléo</strong><span id="consigne"></span></p>
-      <p><strong>Carte<span> d’origine</span></strong><span id="mesure"></span></p>
+      <p><strong>Pompe<span> à chaleur</span></strong><span id="mesure"></span></p>
     </div>`,
   );
 
@@ -43,11 +47,11 @@ function caleoDiagram(diagram) {
     delete diagram.dataset.trip;
     if (offline) {
       // Dans l’exemple guidé, la mesure s’arrête au boîtier. La démo ne devine pas une mesure absente.
-      if (water != null) travel([71, 65, 58, 50], `${water} ${unit}`);
+      if (water != null) travel([64.5, 60, 55, 50], `${water} ${unit}`);
     } else if (play) {
       diagram.dataset.trip = reading ? 'return' : 'out';
-      // Positions dans jardin.svg : téléphone, pause au boîtier, carte d’origine.
-      const route = [17, 26, 38, 50, 50, 56, 64, 71];
+      // Positions dans jardin.svg : téléphone, pause au boîtier, connecteur.
+      const route = [17, 26, 38, 46, 50, 55, 61, 64.5];
       travel(reading ? route.reverse() : route, `${value} ${unit}`);
     }
     garden.querySelector('.display').textContent = offline ? '—' : `${value}°`;
@@ -76,7 +80,7 @@ function caleoDiagram(diagram) {
     {
       trip: 'out',
       title: 'La consigne passe à 28 °C',
-      text: 'Sous le capot, Caléo reçoit votre demande en Wi-Fi et la transmet par câble à la carte d’origine. Cette carte garde la main sur le chauffage et les sécurités.',
+      text: 'Dans cette simulation, Caléo reçoit votre demande en Wi-Fi et la transmet par câble à la pompe. La pompe reste responsable du chauffage et des sécurités.',
       button: 'Lire la mesure',
       arrow: '←',
     },
