@@ -78,3 +78,26 @@
     min-height: 31px;
   }
 }
+.essais .diagram-link {
+  color: #9feae2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 840px) {
+  .essais .diagram-link b {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .essais:has(.diagram-link) b {
+    display: none;
+  }
+  .essais:has(.diagram-link) {
+    gap: 1px;
+    font-size: clamp(12px, 3.55vw, 15px);
+    padding-inline: 3px;
+  }
+  .essais:has(.diagram-link) :is(span, a) {
+    padding-inline: clamp(4px, 1.65vw, 11px);
+  }
+}

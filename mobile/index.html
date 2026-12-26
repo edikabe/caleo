@@ -1044,6 +1044,26 @@
         max-height: 90dvh;
         overflow: auto;
       }
+      dialog:has(.schema) {
+        width: min(840px, 96%);
+        max-width: 96vw;
+        padding: clamp(8px, 2vw, 22px);
+      }
+      dialog:has(.schema) .topline {
+        margin: 0 5px 10px;
+      }
+      dialog .walkthrough h3 {
+        font-size: 19px;
+      }
+      dialog .devices p {
+        min-width: 0;
+        text-wrap: balance;
+      }
+      dialog .diagram-note {
+        margin: 12px 6px 5px;
+        font-size: 14px;
+        color: #435e73;
+      }
       dialog::backdrop {
         background: #0e253f73;
         backdrop-filter: blur(4px);
@@ -1665,6 +1685,8 @@
     <link rel="canonical" href="https://edikabe.github.io/caleo/mobile/" />
     <link rel="icon" type="image/svg+xml" href="../caleo.svg" />
     <link rel="stylesheet" href="../essais.css" />
+    <link rel="stylesheet" href="../projet/schema.css" />
+    <script defer src="../projet/schema.js"></script>
   </head>
   <body>
     <div class="preview">
@@ -1672,6 +1694,9 @@
         <a href="../">← Comparer<b>les deux interfaces</b></a>
         <a href="../ecran/">1 · Écran<b>sur la pompe</b></a>
         <span aria-current="page">2 · Téléphone</span>
+        <a class="diagram-link" href="../#fonctionnement" aria-haspopup="dialog"
+          >Schéma<b>de mon réglage</b></a
+        >
       </div>
       <header><div class="top wrap" id="head"></div></header>
       <main class="wrap" id="main"></main>
@@ -1976,7 +2001,7 @@
           ? btn(
               offline() ? 'demo' : 'alarms',
               icon('alert', 'flash') +
-                `<span><b>${offline() ? 'Liaison avec la pompe perdue' : 'E03 · Défaut du détecteur de débit'}</b><small>${offline() ? 'Mesures indisponibles et commandes bloquées.' : 'Défaut simulé · Voir le journal des alarmes'}</small></span>` +
+                `<span><b>${offline() ? 'Liaison Wi-Fi perdue' : 'E03 · Défaut du détecteur de débit'}</b><small>${offline() ? 'Mesures indisponibles et commandes bloquées.' : 'Défaut simulé · Voir le journal des alarmes'}</small></span>` +
                 icon('right'),
               'ban',
             )
@@ -2238,9 +2263,62 @@
       function alerts(confirm = false) {
         show(
           'Journal des alarmes',
-          `<div class="col"><p class="${error() ? 'warning' : 'notice'}">${error() ? 'E03 en cours · Le défaut reste visible jusqu’à sa résolution simulée.' : offline() ? 'Pompe hors ligne · Dernières alarmes enregistrées.' : 'Aucune alarme en cours.'}</p><div>${state.events.map((e) => `<div class="log"><b class="code ${e.active ? 'danger' : ''}">${e.code}</b><span><b>${e.code === 'E03' ? 'Défaut du détecteur de débit' : 'Communication carte / écran'}</b><small>${stamp(new Date(e.at))}<br>${e.active ? 'En cours' : 'Résolue'}</small></span></div>`).join('') || '<p class="small">Le journal est vide.</p>'}</div>${state.events.some((e) => !e.active) ? (confirm ? '<p>Effacer les alarmes résolues ?</p><div class="save">' + btn('alarms', 'Annuler', 'action secondary') + btn('erase', 'Effacer', 'action danger') + '</div>' : btn('confirm', 'Effacer les alarmes résolues', 'action secondary')) : ''}${error() ? btn('demo', 'Modifier la simulation', 'action secondary') : ''}</div>`,
+          `<div class="col"><p class="${error() ? 'warning' : 'notice'}">${error() ? 'E03 en cours · Le défaut reste visible jusqu’à sa résolution simulée.' : offline() ? 'Wi-Fi coupé · Dernières alarmes enregistrées.' : 'Aucune alarme en cours.'}</p><div>${state.events.map((e) => `<div class="log"><b class="code ${e.active ? 'danger' : ''}">${e.code}</b><span><b>${e.code === 'E03' ? 'Défaut du détecteur de débit' : 'Communication carte / écran'}</b><small>${stamp(new Date(e.at))}<br>${e.active ? 'En cours' : 'Résolue'}</small></span></div>`).join('') || '<p class="small">Le journal est vide.</p>'}</div>${state.events.some((e) => !e.active) ? (confirm ? '<p>Effacer les alarmes résolues ?</p><div class="save">' + btn('alarms', 'Annuler', 'action secondary') + btn('erase', 'Effacer', 'action danger') + '</div>' : btn('confirm', 'Effacer les alarmes résolues', 'action secondary')) : ''}${error() ? btn('demo', 'Modifier la simulation', 'action secondary') : ''}</div>`,
         );
       }
+      // Ouvrir le schéma par-dessus la démo : ni navigation, ni validation d'un brouillon.
+      $('.diagram-link').addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !window.caleoDiagram) return;
+        event.preventDefault();
+        if (locked) return;
+        show(
+          'Du téléphone à la pompe',
+          `<div class="schema">
+            <div class="garden" aria-hidden="true"><img src="../projet/jardin.svg" width="1000" height="300" alt="" /></div>
+            <div class="walkthrough">
+              <div role="status" aria-atomic="true"><h3></h3><p></p></div>
+              <div class="schema-actions">
+                <button type="button" class="advance"></button>
+                <button type="button" class="connection" data-do="close">Retour à la démo</button>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-note">Simulation · Le boîtier Caléo serait placé à l’intérieur de la pompe. Cette vue simplifiée ne transmet aucune commande.</p>`,
+        );
+        const draw = caleoDiagram($('.schema'));
+        const format = (t) => (t === null ? null : temp(t).replace(/,0$/, ''));
+        const snapshot = {
+          target: format(state.target),
+          water: format(inlet()),
+          unit: unit(),
+          offline: offline(),
+        };
+        const next = $('.schema .advance');
+        const explain = (reading) => {
+          draw({ ...snapshot, reading });
+          const title = $('.walkthrough h3');
+          const text = $('.walkthrough p');
+          next.hidden = snapshot.offline;
+          if (snapshot.offline) {
+            title.textContent = 'Téléphone hors ligne';
+            text.textContent =
+              'Le téléphone ne reçoit plus de mesure. Le boîtier doit conserver la dernière consigne et continuer à dialoguer avec la carte par câble.';
+          } else if (reading) {
+            title.textContent = `Eau mesurée : ${snapshot.water} ${snapshot.unit}`;
+            text.textContent =
+              'La mesure revient de la carte au boîtier Caléo, puis au téléphone par le Wi-Fi de la maison.';
+          } else {
+            title.textContent = `Consigne validée : ${snapshot.target} ${snapshot.unit}`;
+            text.textContent =
+              draft !== null
+                ? `La modification à ${value(draft)} n’est pas encore validée. Le schéma montre le dernier réglage enregistré.`
+                : 'Le Wi-Fi transporte votre réglage jusqu’au boîtier Caléo. Sous le capot, un court câble relie le boîtier à la carte d’origine.';
+          }
+          next.textContent = reading ? 'Voir la consigne' : 'Lire la mesure';
+          next.onclick = () => explain(!reading);
+        };
+        explain(false);
+      });
       function scenarios() {
         show(
           'Simulation',
@@ -2248,7 +2326,7 @@
             ['normal', 'water', 'Fonctionnement normal', 'Eau à 26 °C, sans défaut'],
             ['ice', 'snow', 'Dégivrage', 'Afficher le témoin de dégivrage'],
             ['alarm', 'alert', 'Alarme E03', 'Simuler un défaut du détecteur de débit'],
-            ['lost', 'offline', 'Liaison perdue', 'Masquer les mesures et bloquer les commandes'],
+            ['lost', 'offline', 'Liaison perdue', 'Simuler une coupure du Wi-Fi de la maison'],
           ]
             .map(([a, i, l, s]) => option('sim-' + a, i, l, s, state.scenario === a))
             .join('')}</div>${btn('reset', 'Réinitialiser la démo', 'action secondary')}</div>`,

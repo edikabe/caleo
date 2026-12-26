@@ -13,6 +13,8 @@ Caléo explore deux façons de régler la température de l’eau, de programmer
 
 **Pour essayer :** l’eau est à 26 °C. La température souhaitée, appelée « consigne », est de 27,5 °C. Appuyez sur **+**, puis validez. La consigne passe à 28 °C, pas la température mesurée. Rechargez la page pour recommencer.
 
+**[Du téléphone à la pompe · Schéma interactif](https://edikabe.github.io/caleo/#fonctionnement)** — Le boîtier Caléo serait intégré à la pompe, sous le capot. Suivez le trajet de la consigne par Wi-Fi, puis par câble jusqu’à la carte d’origine. Dans la démo mobile, **Schéma** reprend votre dernière consigne validée, sans modifier vos réglages.
+
 ## État du projet
 
 Ces deux prototypes utilisent des données fictives. Ils ne commandent aucun appareil.
