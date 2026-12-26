@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="author" content="Edikabe" />
-    <title>Caléo · Essai 1 · Sur la pompe</title>
+    <title>Caléo · Écran tactile · Démonstration</title>
     <style>
       :root {
         font:
@@ -778,8 +778,8 @@
     <link rel="stylesheet" href="../essais.css" />
   </head>
   <body>
-    <div role="navigation" aria-label="Le projet et les deux essais" class="essais">
-      <a href="../projet/">← Le projet<b>et les deux essais</b></a>
+    <div role="navigation" aria-label="Comparer les deux commandes" class="essais">
+      <a href="../projet/">← Comparer<b>les deux interfaces</b></a>
       <span aria-current="page">1 · Écran<b>sur la pompe</b></span>
       <a href="../">2 · Téléphone</a>
     </div>
@@ -912,9 +912,9 @@
         return b(
           'power',
           'power',
-          s.on ? 'Marche' : 'Veille',
+          s.on ? 'Marche' : 'Arrêt',
           s.on ? 'active' : '',
-          'aria-label="Marche / arrêt"',
+          `role="switch" aria-label="Marche / Arrêt" aria-checked="${s.on}"`,
         );
       }
       const mode = () => b('mode', modeIcon[s.mode], modes[s.mode], s.mode === 0 ? 'hot' : '');
@@ -939,7 +939,7 @@
         b('errors', 'alert', s.alarm ? 'E03' : '', s.alarm ? 'alarm' : 'icon', 'aria-label="Alarmes"');
       function VariantA() {
         const { status, out, air } = values();
-        return `<div class="main"><div class="bar row">${power()}<span class="spacer"></span>${s.alarm ? alarm() : `<span class="row">${icon('air')}${temp(air)}</span>`}<span class="spacer"></span>${b('plan', 'clock', '14:32')}${b('lock', 'lock', '', 'icon', 'aria-label="Verrouiller"')}</div><div class="data"><div class="water"><div class="label row">${icon('water')}Eau à l’entrée</div>${degree(26)}<div class="row small"><span>Sortie <strong>${temp(out)}</strong></span></div><svg class="wave" viewBox="0 0 420 55" aria-hidden="true"><path d="M0 16 Q55 -6 115 24 T270 25 T420 17V55H0" fill="#114361"/><path d="M0 34 Q66 8 139 33T307 29T420 33" stroke="#24c9c4" stroke-width="3" fill="none"/></svg></div><div class="read"><div class="label">Consigne</div>${degree(s.target)}<div class="row">${steps().join('')}</div></div></div><div class="foot">${mode()}${quiet()}${b('plan', 'calendar', 'Horaires')}${b('menu', 'home', 'Menu')}</div></div>`;
+        return `<div class="main"><div class="bar row">${power()}${!s.on && !s.alarm ? `<span class="label">${status}</span>` : ''}<span class="spacer"></span>${s.alarm ? alarm() : `<span class="row">${icon('air')}${temp(air)}</span>`}<span class="spacer"></span>${b('plan', 'clock', '14:32')}${b('lock', 'lock', '', 'icon', 'aria-label="Verrouiller"')}</div><div class="data"><div class="water"><div class="label row">${icon('water')}Eau à l’entrée</div>${degree(26)}<div class="row small"><span>Sortie <strong>${temp(out)}</strong></span></div><svg class="wave" viewBox="0 0 420 55" aria-hidden="true"><path d="M0 16 Q55 -6 115 24 T270 25 T420 17V55H0" fill="#114361"/><path d="M0 34 Q66 8 139 33T307 29T420 33" stroke="#24c9c4" stroke-width="3" fill="none"/></svg></div><div class="read"><div class="label">Consigne</div>${degree(s.target)}<div class="row">${steps().join('')}</div></div></div><div class="foot">${mode()}${quiet()}${b('plan', 'calendar', 'Horaires')}${b('menu', 'home', 'Menu')}</div></div>`;
       }
       function VariantB() {
         return `<div class="vB"><div class="sunlight"><div class="row">${icon('water')} Eau à l’entrée · 14:32</div>${degree(26)}<div class="label">${values().status} · Sortie ${temp(values().out)}</div>${b('edit', 'gear', 'Régler · ' + temp(s.target), 'setTemp')}</div><div class="side">${power()}${mode()}${quiet()}${b('menu', 'home', 'Menu')}</div></div>`;

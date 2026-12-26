@@ -1,24 +1,26 @@
-# Caléo · La piscine de mon père
+# Caléo · Moderniser la commande d’une pompe à chaleur de piscine
 
-L’écran de sa pompe à chaleur ne répond plus. Comment choisir la température sans remplacer toute la pompe ? On a imaginé deux commandes pour comparer les gestes du quotidien.
+**Gardez votre pompe. Modernisez sa commande.**
 
-**[Découvrir l’histoire et comparer les deux solutions](https://edikabe.github.io/caleo/projet/)**
+Caléo explore deux façons de régler la température de l’eau, de programmer le chauffage et de réduire le bruit en soirée, tout en conservant la pompe à chaleur et ses sécurités d’origine.
 
-| Que voulez-vous essayer ? | Comment ça se passerait ? |
+**[Comparer les deux interfaces et découvrir la démarche](https://edikabe.github.io/caleo/projet/)**
+
+| Démonstration | Usage visé |
 | --- | --- |
-| [1. Le nouvel écran tactile](https://edikabe.github.io/caleo/ecran/) | Vous réglez la température directement sur la pompe, sans téléphone. |
-| [2. Le téléphone](https://edikabe.github.io/caleo/) | Vous ouvrez une page depuis la maison. Un boîtier près de la pompe ferait le lien avec le Wi-Fi. |
+| [1. Écran tactile](https://edikabe.github.io/caleo/ecran/) | Régler la température directement sur la pompe, sans téléphone ni Wi-Fi. |
+| [2. Pilotage sur téléphone](https://edikabe.github.io/caleo/) | Consulter les mesures et programmer le mode silencieux depuis la maison, sans installer d’application. |
 
-**Essayez le même geste dans les deux maquettes.** Au départ, l’eau est à 26 °C. La température demandée, appelée « consigne », est de 27,5 °C. Appuyez sur **+**, puis validez. La consigne passe à 28 °C, pas la température de l’eau. Rechargez la page pour recommencer.
+**Pour essayer :** l’eau est à 26 °C. La température souhaitée, appelée « consigne », est de 27,5 °C. Appuyez sur **+**, puis validez. La consigne passe à 28 °C, pas la température mesurée. Rechargez la page pour recommencer.
 
-Ces pages sont des simulations. Pas de compte, d’installation ou de connexion à une machine. Elles ne constituent ni un produit Hayward ni une notice de réparation.
+## État du projet
 
-## Où en est le projet ?
+Ces deux prototypes utilisent des données fictives. Ils ne commandent aucun appareil.
 
-Les deux interfaces sont essayables. Il reste à [vérifier le dialogue avec la pompe et la portée du Wi-Fi](https://edikabe.github.io/caleo/projet/#suite). La compatibilité avec notre Hayward ENPI6M n’est pas établie.
+L’[étude de cas](https://edikabe.github.io/caleo/projet/#histoire) porte sur une Hayward ENPI6M dont le boîtier de commande est hors service. La version mobile est la piste prioritaire. Il reste à [valider les échanges avec la pompe et la portée du Wi-Fi](https://edikabe.github.io/caleo/projet/#suite).
 
-## Pour contribuer
+Caléo est un projet indépendant d’Edikabe. Il ne s’agit ni d’un produit Hayward ni d’une notice d’installation.
 
-Le site est en français et sans dépendance à installer. À la racine du dépôt, lancez `python3 -m http.server 8000 --bind 127.0.0.1`, puis ouvrez [la présentation locale](http://127.0.0.1:8000/projet/). Le dossier `projet/` contient le récit, `ecran/` la commande tactile et `index.html` la maquette sur téléphone. Celle-ci reste à l’adresse d’origine pour que les QR codes déjà imprimés fonctionnent.
+## Lancer le site en local
 
-Projet indépendant d’Edikabe.
+Depuis la racine du dépôt, lancez `python3 -m http.server 8000 --bind 127.0.0.1`, puis ouvrez [la présentation locale](http://127.0.0.1:8000/projet/). Le dossier `projet/` contient la présentation, `ecran/` la commande tactile et `index.html` la version mobile. Cette dernière conserve son adresse d’origine pour que les QR codes déjà imprimés fonctionnent.

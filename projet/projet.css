@@ -116,7 +116,7 @@ p {
   text-wrap: pretty;
 }
 h1 {
-  font-size: clamp(36px, 3.8vw, 51px);
+  font-size: clamp(31px, 4.12vw, 49px);
   letter-spacing: -0.046em;
   margin: 10px 0 15px;
 }
@@ -693,7 +693,7 @@ footer a {
     width: 26px;
   }
   .copy h1 {
-    font-size: 23px;
+    font-size: min(6.7vw, 23px);
   }
   .choice-text {
     padding: 16px;

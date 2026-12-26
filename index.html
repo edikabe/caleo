@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="author" content="Edikabe" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Caléo · Essai 2 · Sur téléphone</title>
+    <title>Caléo · Pilotage sur téléphone · Démonstration</title>
     <style>
       :root {
         --ink: #122f47;
@@ -1667,8 +1667,8 @@
   </head>
   <body>
     <div class="preview">
-      <div role="navigation" aria-label="Le projet et les deux essais" class="essais">
-        <a href="projet/">← Le projet<b>et les deux essais</b></a>
+      <div role="navigation" aria-label="Comparer les deux commandes" class="essais">
+        <a href="projet/">← Comparer<b>les deux interfaces</b></a>
         <a href="ecran/">1 · Écran<b>sur la pompe</b></a>
         <span aria-current="page">2 · Téléphone</span>
       </div>
@@ -1997,12 +1997,15 @@
           '</div>'
         );
       }
-      function power() {
+      function power(panel = false) {
+        const active = state.on && !offline();
+        const label = offline() ? 'Hors ligne' : state.on ? 'Marche' : 'Arrêt';
+        const style = panel ? (active ? 'lit' : '') : 'pill power' + (active ? ' on' : '');
         return btn(
           'power',
-          icon('power') + (offline() ? 'Hors ligne' : state.on ? 'Marche' : 'Veille'),
-          'pill power ' + (state.on && !offline() ? 'on' : ''),
-          `role="switch" aria-label="Marche / arrêt" aria-checked="${state.on}" ${disabled()}`,
+          icon('power') + label,
+          style,
+          `role="switch" aria-label="Marche / Arrêt" aria-checked="${active}" ${disabled()}`,
         );
       }
       function switches() {
@@ -2063,14 +2066,9 @@
       }
       function VariantC() {
         const key = (a, i, l, c = '') =>
-          btn(
-            a,
-            icon(i) + l,
-            c,
-            ['power', 'dec', 'inc', 'quiet', 'modePick', 'apply'].includes(a) ? disabled() : '',
-          );
+          btn(a, icon(i) + l, c, ['dec', 'inc', 'quiet', 'modePick', 'apply'].includes(a) ? disabled() : '');
         let edit = draft !== null;
-        return `<section class="panel"><div class="panelbar">${ico('alarms', 'alert', 'Liste des erreurs', error() ? 'flash' : '')}${ico('lock', 'lock', 'Verrouiller')}${btn('clock', `<time>${stamp(now()).split(' · ')[0]}</time><b>${pad(now().getHours())}:${pad(now().getMinutes())}</b>`)}${btn('unit', icon('air') + value(exterior()))}${ico('history', 'chart', 'Courbes')}</div><div class="matrix"><div class="keys">${key('power', 'power', offline() ? 'Perdue' : state.on ? 'Marche' : 'Veille', state.on && !offline() ? 'lit' : '')}${key('plan', 'clock', 'Horaires')}${btn('unit', '<b>°C / °F</b>Unité')}${key('quiet', 'fan', 'Silence', state.quiet ? 'lit' : '')}</div><div class="glass">${statusText()}<span class="eyebrow">${edit ? 'SET · Consigne' : 'IN · Entrée'}</span>${degree(offline() ? null : edit ? target() : inlet(), 'bigtemp')}<div class="row"><span>${value(edit ? inlet() : offline() ? null : state.target)}<small>${edit ? 'Entrée' : 'Consigne'}</small></span><span>${value(outlet())}<small>OUT · Sortie</small></span></div>${warn()}${edit ? btn('cancel', 'Annuler', 'action secondary') : ''}</div><div class="keys">${key(edit ? 'apply' : 'settings', edit ? 'check' : 'gear', edit ? 'Valider' : 'Réglages', edit ? 'ok' : '')}${key('inc', 'up', 'Plus')}${key('dec', 'down', 'Moins')}${key('modePick', mi[state.mode], modes[state.mode])}</div></div></section>`;
+        return `<section class="panel"><div class="panelbar">${ico('alarms', 'alert', 'Liste des erreurs', error() ? 'flash' : '')}${ico('lock', 'lock', 'Verrouiller')}${btn('clock', `<time>${stamp(now()).split(' · ')[0]}</time><b>${pad(now().getHours())}:${pad(now().getMinutes())}</b>`)}${btn('unit', icon('air') + value(exterior()))}${ico('history', 'chart', 'Courbes')}</div><div class="matrix"><div class="keys">${power(true)}${key('plan', 'clock', 'Horaires')}${btn('unit', '<b>°C / °F</b>Unité')}${key('quiet', 'fan', 'Silence', state.quiet ? 'lit' : '')}</div><div class="glass">${statusText()}<span class="eyebrow">${edit ? 'SET · Consigne' : 'IN · Entrée'}</span>${degree(offline() ? null : edit ? target() : inlet(), 'bigtemp')}<div class="row"><span>${value(edit ? inlet() : offline() ? null : state.target)}<small>${edit ? 'Entrée' : 'Consigne'}</small></span><span>${value(outlet())}<small>OUT · Sortie</small></span></div>${warn()}${edit ? btn('cancel', 'Annuler', 'action secondary') : ''}</div><div class="keys">${key(edit ? 'apply' : 'settings', edit ? 'check' : 'gear', edit ? 'Valider' : 'Réglages', edit ? 'ok' : '')}${key('inc', 'up', 'Plus')}${key('dec', 'down', 'Moins')}${key('modePick', mi[state.mode], modes[state.mode])}</div></div></section>`;
       }
       function hourField(k, label, flag) {
         return `<label><span class="row">${flag ? `<input type="checkbox" aria-label="Activer ${label.toLowerCase()}" data-timer="${flag}" ${schedule[flag] ? 'checked' : ''} ${disabled()}>` : ''}${label}</span><select data-timer="${k}" aria-label="Heure : ${label}" ${disabled()}>${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${schedule[k] === i ? 'selected' : ''}>${hfmt(i)}</option>`).join('')}</select></label>`;
