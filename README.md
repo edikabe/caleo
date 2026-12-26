@@ -13,6 +13,8 @@ Caléo explore deux façons de régler la température de l’eau, de programmer
 
 **Pour essayer :** sur l’écran tactile, appuyez d’abord sur **Déverrouiller**, saisissez le code de démo **123456** et validez. Le code est affiché pour l’essai. L’écran se verrouille de nouveau au rechargement ou avec **Recommencer**. La démo téléphone s’ouvre directement.
 
+**Verrouillage de l’écran tactile :** dans **Menu → Verrouillage auto** (ou **Réglages** en style Classique), choisissez de 1 à 10 minutes d’inactivité ou **Désactivé**. Le choix s’applique immédiatement. Le verrouillage conserve les réglages validés, sans arrêter la pompe simulée. Recharger la page ou choisir **Recommencer** rétablit le délai de 1 minute.
+
 Dans les deux démos, l’eau est à 26 °C. La température souhaitée, appelée « consigne », est de 27,5 °C. Appuyez sur **+**, puis validez. La consigne passe à 28 °C, pas la température mesurée.
 
 **Quelle température faisait-il à 7 h ?** Sur téléphone, ouvrez **Historique → 24 h** et déplacez le curseur. Lisez la température de l’eau, la consigne et la température extérieure au même moment. La [notice Hayward de 2019](https://www.hayward.fr/document/108/notices-technique-pompe-a-chaleur-energyline-pro-i-r32.pdf) décrit déjà 60 jours de courbes pour l’eau, une courbe de puissance moyenne en kW et un journal des défauts (pages 28 et 31). Le suivi de la consigne et de l’air extérieur est une piste pour Caléo. La démo simule ces relevés sans les enregistrer.

@@ -547,11 +547,20 @@
       .gear-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        gap: 12px;
+      }
+      .gear-grid.delays {
+        grid-template-columns: repeat(5, 1fr);
       }
       #lcd .gear-grid button {
-        min-height: 96px;
+        min-height: 80px;
         font-size: 25px;
+      }
+      .gear-grid button:last-child {
+        grid-column: 1 / -1;
+      }
+      #lcd .delays button.active {
+        box-shadow: inset 0 0 0 2px var(--green);
       }
       .details {
         font-size: 22px;
@@ -905,6 +914,7 @@
         ice: false,
         timers: [8, 21, 18, 21],
         flags: [true, true, true],
+        autoLock: 1,
       });
       const demoPin = '123456';
       const locked = () => page === 'locked' || page === 'unlock';
@@ -1034,6 +1044,40 @@
           'menu',
         );
       }
+      // Le délai suit l'inactivité réelle, pas l'horloge fictive de la pompe.
+      let lockTimer,
+        lockAt = 0;
+      function restartAutoLock() {
+        clearTimeout(lockTimer);
+        const delay = locked() ? 0 : s.autoLock * 60_000;
+        lockAt = delay ? Date.now() + delay : 0;
+        if (delay) lockTimer = setTimeout(() => act('lock'), delay);
+      }
+      function lockIfDue() {
+        // Un navigateur peut suspendre le minuteur d'un onglet en arrière-plan.
+        if (!lockAt || Date.now() < lockAt) return false;
+        act('lock');
+        return true;
+      }
+      const lockDelay = (minutes) => (minutes ? `${minutes} min` : 'Désactivé');
+      function lockSettings() {
+        const options = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0].map((minutes) => {
+          const selected = minutes === s.autoLock;
+          return btn(
+            'delay' + minutes,
+            lockDelay(minutes),
+            selected ? 'active' : '',
+            `aria-pressed="${selected}"`,
+          );
+        });
+        return screen(
+          'Verrouillage automatique',
+          `<div class="copy">Délai d’inactivité avant de redemander le code</div>
+           <div class="gear-grid delays" role="group" aria-label="Délai d’inactivité">${options.join('')}</div>`,
+          '',
+          'menu',
+        );
+      }
       function showPin(error = false) {
         const code = $('.unlock .code');
         code.classList.toggle('warn', error);
@@ -1062,8 +1106,12 @@
           case 'menu':
             html = screen(
               'Menu',
-              `<div class="gear-grid">${b('plan', 'calendar', 'Horaires')}${b('history', 'chart', 'Courbes')}${b('quietPlan', 'fan', 'Silence programmé')}${b('errors', 'alert', 'Alarmes' + (s.alarm ? ' · E03' : ''))}${b('unit', 'air', 'Unité : ' + unit())}${b('lock', 'lock', 'Verrouiller')}</div>`,
+              `<div class="gear-grid">${b('plan', 'calendar', 'Horaires')}${b('history', 'chart', 'Courbes')}${b('quietPlan', 'fan', 'Silence programmé')}${b('errors', 'alert', 'Alarmes' + (s.alarm ? ' · E03' : ''))}${b('unit', 'air', 'Unité : ' + unit())}${b('lock', 'lock', 'Verrouiller')}
+                ${b('autoLock', 'clock', 'Verrouillage auto · ' + lockDelay(s.autoLock))}</div>`,
             );
+            break;
+          case 'autoLock':
+            html = lockSettings();
             break;
           case 'mode':
             html = screen(
@@ -1106,6 +1154,11 @@
         $('.led').classList.toggle('off', !s.on);
         $('.switch').hidden = locked();
         $('#variantName').innerHTML = `<small>STYLE</small>${names[variant]}`;
+        if (page === 'autoLock') {
+          $('#conseil').innerHTML =
+            `<b>Verrouillage auto : ${lockDelay(s.autoLock)}.</b> Le choix s’applique immédiatement. Le code reste obligatoire au démarrage.`;
+          return;
+        }
         if (locked()) {
           $('#conseil').innerHTML =
             (page === 'locked' ? 'Appuyez sur « Déverrouiller », puis ' : '') +
@@ -1164,6 +1217,7 @@
         }
         if (a === 'reset' || a === 'lock' || a === 'locked') {
           if (a === 'reset') s = initial();
+          schedule = null;
           pin = '';
           page = 'locked';
         } else if (page === 'locked') {
@@ -1183,6 +1237,8 @@
           pin = '';
           if (!valid) return showPin(true);
           page = 'home';
+        } else if (page === 'autoLock' && /^delay(\d|10)$/.test(a)) {
+          s.autoLock = Number(a.slice(5));
         } else if (a === 'inc' || a === 'dec' || a === 'edit') {
           draft = Math.max(
             s.mode === 1 ? 8 : 15,
@@ -1225,9 +1281,16 @@
           schedule.timers[i] = (schedule.timers[i] + (a.startsWith('later') ? 1 : 23)) % 24;
         } else page = a;
         if (page !== 'edit') draft = null;
+        restartAutoLock();
         render();
       }
+      document.addEventListener('visibilitychange', lockIfDue);
+      window.addEventListener('pageshow', lockIfDue);
+      document.addEventListener('pointerdown', () => {
+        if (!lockIfDue()) restartAutoLock();
+      });
       document.addEventListener('click', (e) => {
+        if (lockIfDue()) return;
         let b = e.target.closest('button[data-action]');
         if (!b || b.disabled) return;
         let a = b.dataset.action,
@@ -1238,6 +1301,8 @@
       window.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]'))
           return;
+        if (lockIfDue()) return;
+        restartAutoLock();
         if (page === 'unlock') {
           const key = e.key;
           if (/^\d$/.test(key) || key === 'Backspace' || key === 'Escape') {
