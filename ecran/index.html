@@ -690,17 +690,55 @@
         color: var(--soft);
         font-size: 22px;
       }
-      .unlock {
-        width: 100%;
-        font-size: 23px;
+      .switch[hidden] {
+        display: none;
       }
-      .unlock button {
-        min-width: 74px;
+      .locked {
+        height: 100%;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .locked .i {
+        width: 52px;
+        height: 52px;
+        color: var(--cyan);
+      }
+      #lcd .locked button {
+        padding: 18px 38px;
+        font-size: 30px;
+      }
+      .locked .details {
+        font-size: 27px;
+      }
+      .unlock {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin: 0 32px;
+      }
+      #lcd .unlock button {
+        min-height: 78px;
+        font-size: 32px;
+      }
+      #lcd .unlock button:disabled {
+        opacity: 0.45;
+        cursor: default;
       }
       .unlock .code {
+        grid-column: 1 / -1;
         letter-spacing: 12px;
         font-size: 42px;
-        min-height: 56px;
+        height: 56px;
+      }
+      .unlock .warn {
+        letter-spacing: normal;
+        font-size: 28px;
+      }
+      .unlock [data-action='erase'] {
+        grid-column: span 2;
+      }
+      .unlock [data-action='enter'] {
+        grid-column: span 3;
       }
       .instructions {
         border-radius: 14px;
@@ -868,12 +906,13 @@
         timers: [8, 21, 18, 21],
         flags: [true, true, true],
       });
+      const demoPin = '123456';
+      const locked = () => page === 'locked' || page === 'unlock';
       let s = initial(),
-        page = 'home',
+        page = 'locked',
         draft = null,
         schedule = null,
         pin = '',
-        mistake = false,
         zoom = document.documentElement.clientWidth < 700 || document.documentElement.clientHeight < 550,
         plot = 0;
       const btn = (a, t, c = '', extra = '') =>
@@ -995,6 +1034,18 @@
           'menu',
         );
       }
+      function showPin(error = false) {
+        const code = $('.unlock .code');
+        code.classList.toggle('warn', error);
+        code.textContent = error
+          ? 'Code incorrect. Réessayez.'
+          : '•'.repeat(pin.length).padEnd(demoPin.length, '–');
+        code.setAttribute(
+          'aria-label',
+          error ? code.textContent : `${pin.length} chiffres sur ${demoPin.length}`,
+        );
+        $('.unlock [data-action="enter"]').disabled = pin.length !== demoPin.length;
+      }
       function render() {
         const valuesNow = values();
         let html = '';
@@ -1034,20 +1085,33 @@
             html = curves();
             break;
           case 'locked':
-            html = `<div class="center" style="height:100%;flex-direction:column;gap:21px">${icon('lock')}<div class="big">Écran verrouillé</div><div>${valuesNow.status} · Eau à ${temp(26)}</div>${btn('unlock', 'Déverrouiller', 'ok')}<div class="details">Code de la maquette : 22</div></div>`;
+            html = `<div class="center locked">${icon('lock')}<div class="big">Écran verrouillé</div>
+              <div>${valuesNow.status} · Eau à ${temp(26)}</div>
+              ${btn('unlock', 'Déverrouiller', 'ok')}
+              <div class="details">Code de démo : <b>${demoPin}</b></div></div>`;
             break;
           case 'unlock':
             html = screen(
-              'Code de déverrouillage',
-              `<div class="unlock"><div class="center code">${mistake ? 'Réessayez : 22' : pin.padEnd(2, '–')}</div>${[0, 5].map((k) => `<div class="center" style="margin:10px">${[1, 2, 3, 4, 5].map((i) => btn('digit' + ((i + k) % 10), (i + k) % 10)).join('')}</div>`).join('')}<div class="center">${btn('erase', 'Effacer')}${btn('enter', 'Valider', 'ok')}</div></div>`,
+              `Code de démo : ${demoPin}`,
+              `<div class="unlock"><div class="center code" role="status"></div>
+                ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => btn('digit' + n, n)).join('')}
+                ${btn('erase', 'Effacer')}${btn('enter', 'Valider', 'ok')}</div>`,
               '',
               'locked',
             );
             break;
         }
         lcd.innerHTML = html;
+        if (page === 'unlock') showPin();
         $('.led').classList.toggle('off', !s.on);
+        $('.switch').hidden = locked();
         $('#variantName').innerHTML = `<small>STYLE</small>${names[variant]}`;
+        if (locked()) {
+          $('#conseil').innerHTML =
+            (page === 'locked' ? 'Appuyez sur « Déverrouiller », puis ' : '') +
+            `<b>${page === 'locked' ? 'saisissez' : 'Saisissez'} ${demoPin}</b> et validez pour accéder aux réglages.`;
+          return;
+        }
         const aide =
           variant === 'B'
             ? 'Appuyez sur « Régler », puis sur + et validez.'
@@ -1080,7 +1144,7 @@
           icon(full ? 'home' : 'plus') + (full ? 'Voir sur la pompe' : 'Agrandir l’écran');
       }
       function change(dir) {
-        if (['unlock', 'locked'].includes(page)) return;
+        if (locked()) return;
         let vs = Object.keys(names);
         variant = vs[(vs.indexOf(variant) + dir + 3) % 3];
         try {
@@ -1098,8 +1162,26 @@
           zoom = !zoom;
           return layout();
         }
-        if (a === 'reset') {
-          s = initial();
+        if (a === 'reset' || a === 'lock' || a === 'locked') {
+          if (a === 'reset') s = initial();
+          pin = '';
+          page = 'locked';
+        } else if (page === 'locked') {
+          if (a !== 'unlock') return;
+          page = 'unlock';
+        } else if (page === 'unlock') {
+          if (a === 'erase') {
+            pin = pin.slice(0, -1);
+            return showPin();
+          }
+          if (/^digit\d$/.test(a)) {
+            if (pin.length < demoPin.length) pin += a[5];
+            return showPin();
+          }
+          if (a !== 'enter' || pin.length !== demoPin.length) return;
+          const valid = pin === demoPin;
+          pin = '';
+          if (!valid) return showPin(true);
           page = 'home';
         } else if (a === 'inc' || a === 'dec' || a === 'edit') {
           draft = Math.max(
@@ -1141,22 +1223,6 @@
         } else if (/^(earlier|later)/.test(a)) {
           let i = +a.slice(-1);
           schedule.timers[i] = (schedule.timers[i] + (a.startsWith('later') ? 1 : 23)) % 24;
-        } else if (a === 'lock' || a === 'locked') {
-          page = 'locked';
-          pin = '';
-        } else if (a === 'unlock' || a === 'erase') {
-          page = 'unlock';
-          pin = '';
-          mistake = false;
-        } else if (a.startsWith('digit')) {
-          mistake = false;
-          if (pin.length < 2) pin += a[5];
-        } else if (a === 'enter') {
-          if (pin === '22') page = 'home';
-          else {
-            mistake = true;
-            pin = '';
-          }
         } else page = a;
         if (page !== 'edit') draft = null;
         render();
@@ -1172,10 +1238,21 @@
       window.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]'))
           return;
+        if (page === 'unlock') {
+          const key = e.key;
+          if (/^\d$/.test(key) || key === 'Backspace' || key === 'Escape') {
+            e.preventDefault();
+            act(key === 'Escape' ? 'locked' : key === 'Backspace' ? 'erase' : 'digit' + key);
+          } else if (key === 'Enter' && !e.target.closest('button')) {
+            e.preventDefault();
+            act('enter');
+          }
+          return;
+        }
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
           change(e.key === 'ArrowRight' ? 1 : -1);
-        } else if (e.key === 'Escape' && !['unlock', 'locked'].includes(page)) act('home');
+        } else if (e.key === 'Escape' && !locked()) act('home');
       });
       $('.logo').innerHTML = icon('water') + 'Caléo';
       $('[data-action=prev]').innerHTML = icon('left');
