@@ -1,0 +1,1192 @@
+<!doctype html>
+<!-- Edikabe · Prototype tactile jetable : sur un écran horizontal, quelle vue sépare le mieux la mesure de la consigne ? ?variant=A, B, C. Aucun échange avec la PAC. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="author" content="Edikabe" />
+    <title>Caléo · Essai 1 · Sur la pompe</title>
+    <style>
+      :root {
+        font:
+          16px -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: #142f48;
+        background: #edf3f7;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      body {
+        padding: 24px 20px 94px;
+      }
+      button {
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+        user-select: none;
+        transition: filter 0.13s;
+      }
+      button:active {
+        filter: brightness(0.76);
+      }
+      button:focus-visible {
+        outline: 4px solid #ffc335;
+        outline-offset: -4px;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      button:hover {
+        filter: brightness(1.09);
+      }
+      button,
+      .row,
+      .between,
+      .tag,
+      .center {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      button,
+      .center {
+        justify-content: center;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      svg.i {
+        width: 32px;
+        height: 32px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      header,
+      .caption {
+        max-width: 1080px;
+        margin: auto;
+      }
+      .tag {
+        color: #176963;
+        letter-spacing: 1.4px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        gap: 7px;
+      }
+      .tag:before {
+        content: '';
+        height: 9px;
+        width: 9px;
+        background: #138e80;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 31px);
+        letter-spacing: -0.7px;
+      }
+      #zoom,
+      .switch button {
+        border-radius: 24px;
+        padding: 12px 18px;
+        font-size: 15px;
+        font-weight: 650;
+      }
+      #zoom {
+        color: #1258ad;
+        background: #fff;
+        border: 1px solid #cedce9;
+        white-space: nowrap;
+      }
+      #zoom .i,
+      .switch .i {
+        width: 21px;
+        height: 21px;
+      }
+      html,
+      body {
+        overflow-x: clip;
+      }
+      #area {
+        margin: 20px auto;
+        position: relative;
+      }
+      #machine {
+        width: 1320px;
+        height: 832px;
+        border-radius: 27px;
+        position: relative;
+        overflow: hidden;
+        transform-origin: top left;
+        box-shadow: 0 12px 45px #173a532b;
+        background-color: #ded6c6;
+        background-size: cover;
+      }
+      .rim {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: top left;
+        transform: matrix3d(
+          1.0099933826,
+          0.0267767908,
+          0,
+          2.11264e-5,
+          0.0735711755,
+          1.0894277111,
+          0,
+          0.0001957316,
+          0,
+          0,
+          1,
+          0,
+          190,
+          129,
+          0,
+          1
+        );
+        width: 976px;
+        height: 616px;
+        border-radius: 17px;
+        background: linear-gradient(154deg, #36404b, #161c24 32%, #0d131b 75%, #252a31);
+        border: 3px solid #101519;
+        box-shadow:
+          0 0 0 3px #70778088,
+          0 0 15px #000b,
+          inset 0 2px 3px #ffffff49,
+          inset 0 -3px 4px #0008;
+      }
+      .rim:after {
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(151deg, #ffffff10, transparent 58%, #bce3ff09);
+        border-radius: inherit;
+      }
+      .logo {
+        position: absolute;
+        bottom: 15px;
+        left: 0;
+        right: 0;
+        font-size: 26px;
+        font-weight: 650;
+        color: #d9e3eb;
+        letter-spacing: -0.9px;
+        text-shadow: 0 -1px 2px #000;
+        gap: 7px;
+      }
+      .logo .i {
+        width: 28px;
+      }
+      .led {
+        width: 10px;
+        height: 10px;
+        position: absolute;
+        right: 88px;
+        bottom: 26px;
+        border-radius: 50%;
+        background: #7fe8ba;
+        box-shadow:
+          0 0 8px #2ce3a596,
+          0 0 0 3px #01090f;
+      }
+      .led.off {
+        background: #626c75;
+        box-shadow: none;
+      }
+      .zoom #machine {
+        width: 800px;
+        height: 480px;
+        border-radius: 10px;
+      }
+      .zoom .rim {
+        transform: none;
+        width: 800px;
+        height: 480px;
+        border: 0;
+      }
+      .zoom .logo,
+      .zoom .led {
+        display: none;
+      }
+      .zoom #lcd {
+        inset: 0;
+      }
+      .zoom .rim:after {
+        display: none;
+      }
+      .caption {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .caption small {
+        color: #5d7081;
+        font-size: 13px;
+      }
+      .caption button {
+        font-weight: 600;
+        color: #145ea9;
+        flex: none;
+        padding: 12px;
+      }
+      .switch {
+        white-space: nowrap;
+        position: fixed;
+        z-index: 10;
+        bottom: max(15px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        background: #102d45;
+        box-shadow: 0 5px 25px #0e2d4430;
+        color: white;
+        border-radius: 32px;
+        padding: 3px;
+        gap: 0;
+      }
+      .switch button {
+        min-width: 45px;
+        padding: 11px;
+      }
+      .switch button:hover {
+        background: #ffffff1a;
+      }
+      #variantName {
+        width: 193px;
+      }
+      .switch small {
+        font-size: 12px;
+        color: #99c7e9;
+      }
+      .switch a {
+        color: white;
+      }
+      /* Surface de référence, en pixels logiques et non en cotes physiques. */
+      #lcd {
+        --dark: #071d2f;
+        --tile: #163953;
+        --edge: #375c75;
+        --cyan: #6febe8;
+        --soft: #bad4e6;
+        --green: #73eac3;
+        position: absolute;
+        top: 55px;
+        left: 85px;
+        width: 800px;
+        height: 480px;
+        overflow: hidden;
+        color: #f8fcff;
+        background: var(--dark);
+        box-shadow:
+          0 0 0 5px #03080c,
+          0 0 0 7px #333b43,
+          0 4px 10px 6px #0008;
+        border-radius: 7px;
+        font-size: 26px;
+        font-weight: 550;
+        touch-action: manipulation;
+      }
+      #lcd button {
+        font-size: 25px;
+        font-weight: 600;
+        min-height: 63px;
+        background: var(--tile);
+        border: 1.7px solid var(--edge);
+        border-radius: 16px;
+        padding: 10px 15px;
+        line-height: 1.1;
+      }
+      #lcd button:hover {
+        border-color: var(--cyan);
+      }
+      #lcd button.active {
+        background: #094548;
+        color: #89ffdf;
+        border-color: #1b9482;
+      }
+      #lcd .ok {
+        background: #3ce4cd;
+        color: #042e3b;
+        border-color: #4fe7d2;
+      }
+      #lcd button.hot {
+        color: #ffc270;
+      }
+      #lcd .main {
+        display: grid;
+        grid-template-rows: 80px 284px 116px;
+      }
+      .bar {
+        height: 80px;
+        border-bottom: 1px solid #476479;
+        background: #102e47;
+        padding: 0 18px;
+        gap: 16px;
+      }
+      #lcd .bar button {
+        background: transparent;
+        border: none;
+        height: 62px;
+        padding: 8px 11px;
+      }
+      #lcd .bar button.active {
+        color: var(--green);
+      }
+      #lcd .bar .icon {
+        min-width: 58px;
+      }
+      .bar .spacer {
+        flex: 1;
+      }
+      .bar .i {
+        width: 34px;
+        height: 34px;
+      }
+      .bar .state {
+        color: #79f1c8;
+      }
+      .bar .alarm {
+        color: #ffc170;
+      }
+      .data {
+        display: grid;
+        grid-template-columns: 1.14fr 1fr;
+        padding: 22px 24px;
+        gap: 14px;
+      }
+      .water,
+      .read {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .water {
+        gap: 7px;
+        position: relative;
+        isolation: isolate;
+      }
+      .water .i {
+        color: var(--cyan);
+      }
+      .label {
+        color: var(--soft);
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .degree {
+        font-size: 100px;
+        font-weight: 650;
+        letter-spacing: -5px;
+        line-height: 1.16;
+      }
+      .degree sup {
+        font-size: 0.43em;
+        letter-spacing: -2px;
+        display: inline-block;
+        margin: 0.27em 0 0 0.11em;
+        vertical-align: top;
+        font-weight: 500;
+      }
+      .read {
+        border: 2px solid #2c617c;
+        background: #10304a;
+        border-radius: 21px;
+        gap: 5px;
+      }
+      .read .degree {
+        font-size: 75px;
+        letter-spacing: -3px;
+        color: var(--cyan);
+      }
+      .read .row {
+        gap: 18px;
+        margin-top: 3px;
+      }
+      #lcd button.step {
+        border-radius: 17px;
+        width: 126px;
+        height: 76px;
+        color: #fbfdff;
+        background: #23506c;
+        border-color: #437497;
+      }
+      #lcd button.plus {
+        background: #126ed9;
+        border-color: #4597fd;
+      }
+      .step .i {
+        width: 43px;
+        height: 43px;
+        stroke-width: 2.4;
+      }
+      .foot {
+        display: grid;
+        grid-template-columns: 1.07fr 1fr 1fr 0.8fr;
+        gap: 11px;
+        padding: 0 20px 17px;
+      }
+      #lcd .foot button {
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 1px;
+        font-size: 23px;
+      }
+      .foot .i {
+        width: 33px;
+        height: 33px;
+      }
+      .foot .hot .i {
+        color: #ffb051;
+      }
+      .wave {
+        position: absolute;
+        width: 410px;
+        bottom: -6px;
+        left: -24px;
+        z-index: -1;
+        opacity: 0.76;
+      }
+      .water .small {
+        font-size: 24px;
+        color: var(--soft);
+        margin-top: 5px;
+      }
+      .water .small strong {
+        color: white;
+      }
+      .view {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .title {
+        height: 84px;
+        display: grid;
+        grid-template-columns: 158px 1fr 158px;
+        text-align: center;
+        align-items: center;
+        font-size: 31px;
+        background: #112f48;
+        padding: 0 14px;
+        gap: 12px;
+      }
+      .title .i {
+        width: 25px;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+        justify-content: center;
+        padding: 18px 24px;
+      }
+      .copy {
+        font-size: 24px;
+        color: var(--soft);
+        text-align: center;
+        line-height: 1.25;
+      }
+      .pop {
+        font-size: 83px;
+        letter-spacing: -3px;
+        color: var(--cyan);
+        font-weight: 650;
+      }
+      .adjust {
+        display: grid;
+        grid-template-columns: 145px 1fr 145px;
+        margin: 6px 26px;
+        align-items: center;
+        text-align: center;
+        justify-items: center;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      #lcd .choices button {
+        flex-direction: column;
+        min-height: 130px;
+        font-size: 26px;
+      }
+      .choices .i {
+        width: 43px;
+        height: 43px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      #lcd .split button {
+        min-height: 100px;
+      }
+      .gear-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      #lcd .gear-grid button {
+        min-height: 96px;
+        font-size: 25px;
+      }
+      .details {
+        font-size: 22px;
+        color: var(--soft);
+        line-height: 1.35;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 175px 78px 150px 78px 1fr;
+        gap: 12px;
+        align-items: center;
+        text-align: center;
+      }
+      .line b {
+        font-size: 39px;
+      }
+      .warn {
+        color: #ffcb84;
+      }
+      .big {
+        font-size: 46px;
+        font-weight: 640;
+        letter-spacing: -1.6px;
+      }
+      .dark {
+        color: var(--cyan);
+      }
+      .line .dual {
+        grid-column: span 2;
+      }
+      .info {
+        font-size: 26px;
+        line-height: 1.4;
+      }
+      .note {
+        border-radius: 18px;
+        background: #153752;
+        padding: 15px 20px;
+      }
+      .vB {
+        background: #f6fafb;
+        color: #113140;
+        height: 480px;
+        display: grid;
+        grid-template-columns: 536px 1fr;
+      }
+      .sunlight {
+        padding: 27px 12px 22px 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .vB .degree {
+        font-size: 120px;
+      }
+      .vB .label {
+        color: #144667;
+      }
+      .vB .side {
+        background: #dcebf1;
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+      }
+      .vB .side button {
+        flex-direction: column;
+      }
+      #lcd .vB button {
+        background: white;
+        border: 2px solid #99b5c5;
+        min-height: 73px;
+      }
+      #lcd .vB button.active {
+        background: #c9f8e3;
+        color: #075b45;
+      }
+      #lcd .vB button.hot {
+        color: #ac5001;
+      }
+      #lcd .vB .setTemp {
+        width: 100%;
+        background: #114f95;
+        color: white;
+        font-size: 32px;
+        padding: 27px 10px;
+        border: none;
+      }
+      .vC {
+        display: grid;
+        grid-template-columns: 146px 1fr 146px;
+        height: 480px;
+        background: #0e2636;
+        padding: 14px;
+        gap: 10px;
+      }
+      .vC .keys {
+        display: grid;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 9px;
+      }
+      #lcd .vC .keys button {
+        display: flex;
+        flex-direction: column;
+        font-size: 21px;
+        gap: 6px;
+        padding: 5px 2px;
+      }
+      .vC .keys .i {
+        height: 42px;
+        width: 42px;
+      }
+      .vC .core {
+        flex-direction: column;
+        gap: 17px;
+      }
+      .vC .degree {
+        font-size: 92px;
+        color: var(--cyan);
+      }
+      .vC .row {
+        gap: 21px;
+      }
+      .vC .bar {
+        padding: 0 10px;
+        height: 68px;
+        border: 0;
+        border-radius: 18px;
+      }
+      .vC .bar .i {
+        height: 27px;
+        width: 27px;
+      }
+      .vC .small {
+        color: var(--soft);
+        font-size: 22px;
+      }
+      .unlock {
+        width: 100%;
+        font-size: 23px;
+      }
+      .unlock button {
+        min-width: 74px;
+      }
+      .unlock .code {
+        letter-spacing: 12px;
+        font-size: 42px;
+        min-height: 56px;
+      }
+      .instructions {
+        border-radius: 14px;
+        background: #153752;
+        padding: 10px 14px;
+      }
+      .top .i {
+        height: 24px;
+      }
+      @media (max-width: 680px) {
+        body {
+          padding: 18px 10px 86px;
+        }
+        header {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .tag {
+          font-size: 10px;
+        }
+        .caption {
+          display: block;
+          font-size: 14px;
+        }
+        .caption button {
+          margin: 4px auto;
+        }
+        .switch {
+          bottom: 10px;
+        }
+        #zoom {
+          font-size: 13px;
+          padding: 9px 14px;
+        }
+        #area {
+          margin-block: 16px;
+        }
+      }
+      @media (max-height: 550px) and (orientation: landscape) {
+        header,
+        .caption {
+          display: none !important;
+        }
+        body {
+          padding: 2px 6px 52px;
+        }
+        #area {
+          margin: 0 auto;
+        }
+        .switch {
+          bottom: 3px;
+        }
+        .switch button {
+          padding: 6px 10px;
+        }
+      }
+      body {
+        padding-top: 0;
+      }
+      .essais {
+        margin: 0 -20px 20px;
+      }
+      @media (max-width: 680px) {
+        .essais {
+          margin: 0 -10px 14px;
+        }
+      }
+      @media (max-height: 550px) and (orientation: landscape) {
+        .essais {
+          margin: 0 -6px 2px;
+        }
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../caleo.svg" />
+    <link rel="stylesheet" href="../essais.css" />
+  </head>
+  <body>
+    <div role="navigation" aria-label="Le projet et les deux essais" class="essais">
+      <a href="../projet/">← Le projet<b>et les deux essais</b></a>
+      <span aria-current="page">1 · Écran<b>sur la pompe</b></span>
+      <a href="../">2 · Téléphone</a>
+    </div>
+    <header class="between">
+      <div>
+        <div class="tag">Simulation · Aucune pompe connectée</div>
+        <h1>Caléo · Écran tactile</h1>
+      </div>
+      <button id="zoom" data-action="zoom"></button>
+    </header>
+    <div id="area">
+      <div id="machine">
+        <div class="rim">
+          <div class="logo center" aria-hidden="true"></div>
+          <i class="led"></i>
+          <main id="lcd" aria-label="Écran tactile simulé"></main>
+        </div>
+      </div>
+    </div>
+    <div class="between caption">
+      <div>
+        <span id="conseil" role="status"></span><br /><small
+          >Photomontage sur la façade d’origine. Dimensions et compatibilité à confirmer.</small
+        >
+      </div>
+      <button data-action="reset">Recommencer</button>
+    </div>
+    <div class="switch row" role="group" aria-label="Présentations de l’écran">
+      <button data-action="prev" aria-label="Précédente">‹</button
+      ><button id="variantName" data-action="next"></button
+      ><button data-action="next" aria-label="Suivante">›</button>
+    </div>
+    <script>
+      'use strict';
+      const paths = {
+        home: 'M3 5h7v7H3z M14 5h7v4h-7z M3 16h7v4H3z M14 13h7v7h-7z',
+        clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
+        calendar: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
+        chart: 'M3 3v17h18M6 14l5-5 4 3 6-7',
+        bell: 'M5 10a7 7 0 0 1 14 0c0 3 0 5 2 7H3c2-2 2-4 2-7M10 20q2 3 4 0',
+        gear: 'M10 2h4l.7 2.4 2 .9 2.2-1.1 2.8 3-1.2 2 1 2.1 1.5.4v2.7l-2 .8-1 1.8.8 1.8-2.8 2.6-2-1-2 .8-.4 1.8h-3.5l-.5-2-2-.8-2.1.9-2.6-2.7 1-2-1-2.1-1.9-.5v-3.5L3 9.7l.9-2.1-1-1.8L6 3.2l2 1.2L9.6 4z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
+        power: 'M12 2v10 M6.2 5.3a9 9 0 1 0 11.6 0',
+        sun: 'M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+        snow: 'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.3-1-4M20 14l-4 .3 1 4M4 14l4 .3-1 4M20 10l-4-.3 1-4',
+        auto: 'M3 11a9 9 0 0 1 16-5l2 3m0-5v5h-5 M21 13a9 9 0 0 1-16 5l-2-3m0 5v-5h5 M9 15l3-7 3 7m-5-2h4',
+        fan: 'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10.5 10.5C4-1 20 0 14 6q-2 2-1 4M14 11C26 8 21 21 17 16q-1-2-4-2M11.5 14C8 27 0 14 6 14q2 0 4-2',
+        plus: 'M4 12h16M12 4v16',
+        minus: 'M4 12h16',
+        left: 'M15 5l-7 7 7 7',
+        right: 'M9 5l7 7-7 7',
+        water: 'M2 6q2.5 2.5 5 0t5 0 5 0 5 0M2 12q2.5 2.5 5 0t5 0 5 0 5 0M2 18q2.5 2.5 5 0t5 0 5 0 5 0',
+        inn: 'M12 2v12m-5-5 5 5 5-5M2 19q2.5 2.5 5 0t5 0 5 0 5 0',
+        out: 'M12 14V2m-5 5 5-5 5 5M2 19q2.5 2.5 5 0t5 0 5 0 5 0',
+        air: 'M3 9h11a3 3 0 1 0-3-3M2 13h17a2.5 2.5 0 1 0-2.5-2.5M4 17h8a2.5 2.5 0 1 1-2.5 2.5',
+        alert:
+          'M10.5 4a1.8 1.8 0 0 1 3 0l8.2 14a1.7 1.7 0 0 1-1.5 2.5H3.8A1.7 1.7 0 0 1 2.3 18Z M12 9v4m0 3v.4',
+        close: 'M6 6l12 12M6 18 18 6',
+        lock: 'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+        check: 'M4 12l5 5L20 6',
+        demo: 'M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 15h10',
+        bolt: 'M14 2 4 14h7l-1 8 10-12h-7z',
+        up: 'M5 13l7-7 7 7M5 19l7-7 7 7',
+        down: 'M5 5l7 7 7-7M5 11l7 7 7-7',
+        fog: 'M3 6h18M6 11h12M3 16h18M9 21h6',
+        offline: 'M3 3l18 18M3 9l2-1m4-2q7-1 12 3M6 13l3-1m6 0 3 1M9 17q3-2 6 0M12 20v.2',
+      };
+      const icon = (name, c = '') =>
+        `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+
+      const $ = (q) => document.querySelector(q),
+        lcd = $('#lcd');
+      const names = { A: 'Duo', B: 'Plein jour', C: 'Classique' },
+        modes = ['Chauffage', 'Froid', 'Auto'],
+        modeIcon = ['sun', 'snow', 'auto'];
+      let variant = new URLSearchParams(location.search).get('variant');
+      if (!Object.hasOwn(names, variant)) variant = 'A';
+      const initial = () => ({
+        target: 27.5,
+        mode: 0,
+        on: true,
+        quiet: false,
+        F: false,
+        alarm: false,
+        ice: false,
+        timers: [8, 21, 18, 21],
+        flags: [true, true, true],
+      });
+      let s = initial(),
+        page = 'home',
+        draft = null,
+        schedule = null,
+        pin = '',
+        mistake = false,
+        zoom = document.documentElement.clientWidth < 700 || document.documentElement.clientHeight < 550,
+        plot = 0;
+      const btn = (a, t, c = '', extra = '') =>
+        `<button data-action="${a}" class="${c}" ${extra}>${t}</button>`;
+      const b = (a, i, t = '', c = '', extra = '') => btn(a, icon(i) + t, c, extra);
+      const val = (v) => (s.F ? 1.8 * v + 32 : v).toFixed(1).replace('.', ','),
+        unit = () => (s.F ? '°F' : '°C'),
+        temp = (n) => (n == null ? '—' : val(n) + ' ' + unit());
+      const degree = (v) => `<div class="degree">${val(v)}<sup>${unit()}</sup></div>`;
+      const hour = (n) => String(n).padStart(2, '0') + ':00';
+      function values() {
+        const flow =
+          !s.on || s.alarm || s.ice
+            ? 0
+            : s.mode !== 1 && s.target > 26
+              ? 1
+              : s.mode !== 0 && s.target < 26
+                ? -1
+                : 0;
+        return {
+          air: s.ice ? 3 : 28.5,
+          out: s.alarm || s.ice ? null : 26 + 2 * flow,
+          status: s.alarm
+            ? 'Défaut E03'
+            : !s.on
+              ? 'En veille'
+              : s.ice
+                ? 'Dégivrage'
+                : flow > 0
+                  ? 'Chauffe en cours'
+                  : flow < 0
+                    ? 'Refroidissement'
+                    : 'En régulation',
+        };
+      }
+      function power() {
+        return b(
+          'power',
+          'power',
+          s.on ? 'Marche' : 'Veille',
+          s.on ? 'active' : '',
+          'aria-label="Marche / arrêt"',
+        );
+      }
+      const mode = () => b('mode', modeIcon[s.mode], modes[s.mode], s.mode === 0 ? 'hot' : '');
+      const quiet = () => b('quiet', 'fan', 'Silence', s.quiet ? 'active' : '', `aria-pressed="${s.quiet}"`);
+      const steps = () => [
+        b(
+          'dec',
+          'minus',
+          '',
+          'step',
+          `aria-label="Diminuer" ${(draft ?? s.target) <= (s.mode === 1 ? 8 : 15) ? 'disabled' : ''}`,
+        ),
+        b(
+          'inc',
+          'plus',
+          '',
+          'step plus',
+          `aria-label="Augmenter" ${(draft ?? s.target) >= 32 ? 'disabled' : ''}`,
+        ),
+      ];
+      const alarm = () =>
+        b('errors', 'alert', s.alarm ? 'E03' : '', s.alarm ? 'alarm' : 'icon', 'aria-label="Alarmes"');
+      function VariantA() {
+        const { status, out, air } = values();
+        return `<div class="main"><div class="bar row">${power()}<span class="spacer"></span>${s.alarm ? alarm() : `<span class="row">${icon('air')}${temp(air)}</span>`}<span class="spacer"></span>${b('plan', 'clock', '14:32')}${b('lock', 'lock', '', 'icon', 'aria-label="Verrouiller"')}</div><div class="data"><div class="water"><div class="label row">${icon('water')}Eau à l’entrée</div>${degree(26)}<div class="row small"><span>Sortie <strong>${temp(out)}</strong></span></div><svg class="wave" viewBox="0 0 420 55" aria-hidden="true"><path d="M0 16 Q55 -6 115 24 T270 25 T420 17V55H0" fill="#114361"/><path d="M0 34 Q66 8 139 33T307 29T420 33" stroke="#24c9c4" stroke-width="3" fill="none"/></svg></div><div class="read"><div class="label">Consigne</div>${degree(s.target)}<div class="row">${steps().join('')}</div></div></div><div class="foot">${mode()}${quiet()}${b('plan', 'calendar', 'Horaires')}${b('menu', 'home', 'Menu')}</div></div>`;
+      }
+      function VariantB() {
+        return `<div class="vB"><div class="sunlight"><div class="row">${icon('water')} Eau à l’entrée · 14:32</div>${degree(26)}<div class="label">${values().status} · Sortie ${temp(values().out)}</div>${b('edit', 'gear', 'Régler · ' + temp(s.target), 'setTemp')}</div><div class="side">${power()}${mode()}${quiet()}${b('menu', 'home', 'Menu')}</div></div>`;
+      }
+      function VariantC() {
+        return `<div class="vC"><div class="keys">${power()}${b('plan', 'clock', 'Horaires')}${b('unit', 'air', '°C / °F')}${quiet()}</div><div class="core center"><div class="bar row">${alarm()}<span>14:32</span><span>${temp(values().air)}</span>${b('history', 'chart', '', '', 'aria-label="Courbes"')}</div><span class="label">IN · Entrée</span>${degree(26)}<span>${values().status}</span><div class="row"><div><div class="small">OUT · Sortie</div>${temp(values().out)}</div><div><div class="small">Consigne</div>${temp(s.target)}</div></div></div><div class="keys">${b('menu', 'gear', 'Réglages')}${b('inc', 'up', 'Plus')}${b('dec', 'down', 'Moins')}${mode()}</div></div>`;
+      }
+      function screen(title, content, apply = '', back = 'home') {
+        return `<section class="view"><div class="title">${b(back, 'left', apply ? 'Annuler' : 'Retour')}<strong>${title}</strong>${apply ? btn(apply, 'Valider', 'ok') : '<span></span>'}</div><div class="content">${content}</div></section>`;
+      }
+      function plan() {
+        const q = page === 'quietPlan',
+          a = q ? 2 : 0;
+        const controls = [a, a + 1]
+          .map(
+            (k, i) =>
+              `<div class="line"><span>${q ? (i ? 'Fin' : 'Début') : i ? 'Arrêt' : 'Marche'}</span>${b('earlier' + k, 'minus', '', '', 'aria-label="Une heure de moins"')}<b>${hour(schedule.timers[k])}</b>${b('later' + k, 'plus', '', '', 'aria-label="Une heure de plus"')}${q ? '' : btn('flag' + k, schedule.flags[k] ? 'Activé' : 'Inactif', schedule.flags[k] ? 'active' : '')}</div>`,
+          )
+          .join('');
+        let bad =
+          schedule.timers[a] === schedule.timers[a + 1] &&
+          (q ? schedule.flags[2] : schedule.flags[0] && schedule.flags[1]);
+        return screen(
+          q ? 'Silence · 7 j / 7' : 'Marche et arrêt',
+          controls +
+            (q
+              ? btn(
+                  'flag2',
+                  schedule.flags[2] ? 'Silence programmé' : 'Minuterie désactivée',
+                  schedule.flags[2] ? 'active' : '',
+                )
+              : b('quietPlan', 'fan', 'Horaires du silence')) +
+            `<div class="copy ${bad ? 'warn' : ''}">${bad ? 'Choisissez deux heures différentes.' : 'Horaires fictifs · Réglage par heure entière.'}</div>`,
+          bad ? '' : 'savePlan',
+        );
+      }
+      function curves() {
+        let tags = ['Entrée', 'Sortie', 'Puissance'],
+          colors = ['#52e3e1', '#ffb265', '#81f0a8'];
+        let coords = Array.from({ length: 60 }, (_, i) => {
+          let v = 24.6 + 0.5 * Math.cos(i * 0.5) + 0.22 * Math.sin(i * 2) + i / 40;
+          return [
+            v,
+            v + 1.4 + 0.24 * Math.cos(i),
+            0.6 + 0.21 * Math.sin(i * 0.32) + 0.28 * Math.cos(i * 0.6),
+          ];
+        });
+        return screen(
+          'Historique',
+          `<div class="row center">${[0, 1, 2].map((i) => btn('chart' + i, tags[i], plot === i ? 'active' : '')).join('')}</div><svg viewBox="0 0 720 200" style="width:100%;height:190px" aria-label="Courbe fictive">${[0, 1, 2].map((i) => `<path d="M90 ${16 + 70 * i} H708" stroke="#40657c"/><text x="78" y="${23 + i * 70}" text-anchor="end" font-size="20" fill="white">${plot === 2 ? ['1,4', '0,7', '0'][i] : val(30 - 4 * i)}</text>`).join('')}<path fill="none" stroke-width="4" stroke="${colors[plot]}" d="${coords.map((v, i) => `${i ? 'L' : 'M'}${90 + i * 10.4} ${156 - (plot === 2 ? v[2] * 100 : (v[plot] - 22) * 17.5)}`).join(' ')}"/><g fill="#bed2df" font-size="21"><text x="90" y="190">Il y a 59 jours</text><text x="708" y="190" text-anchor="end">Aujourd’hui</text></g></svg><div class="copy">${plot === 2 ? 'Puissance moyenne (kW)' : 'Eau en ' + unit()} · Exemple sur 60 jours</div>`,
+          '',
+          'menu',
+        );
+      }
+      function render() {
+        const valuesNow = values();
+        let html = '';
+        switch (page) {
+          case 'home':
+            html = { A: VariantA, B: VariantB, C: VariantC }[variant]();
+            break;
+          case 'edit':
+            html = screen(
+              'Température souhaitée',
+              `<div class="copy">Eau à l’entrée : ${temp(26)} · Consigne actuelle : ${temp(s.target)}</div><div class="adjust">${steps()[0]}${degree(draft)}${steps()[1]}</div><div class="copy ${draft > 28 ? 'warn' : ''}">${draft > 28 ? 'Liner : le guide court conseille de ne pas dépasser ' + temp(28) + '.' : 'Le réglage ne change qu’après validation.'}</div>${btn('saveTemp', 'Valider la consigne', 'ok')}`,
+            );
+            break;
+          case 'menu':
+            html = screen(
+              'Menu',
+              `<div class="gear-grid">${b('plan', 'calendar', 'Horaires')}${b('history', 'chart', 'Courbes')}${b('quietPlan', 'fan', 'Silence programmé')}${b('errors', 'alert', 'Alarmes' + (s.alarm ? ' · E03' : ''))}${b('unit', 'air', 'Unité : ' + unit())}${b('lock', 'lock', 'Verrouiller')}</div>`,
+            );
+            break;
+          case 'mode':
+            html = screen(
+              'Mode de fonctionnement',
+              `<div class="copy">Choisissez le mode à utiliser.</div><div class="choices">${modes.map((l, i) => b('mode' + i, modeIcon[i], l, s.mode === i ? 'active' : '')).join('')}</div><div class="copy">${valuesNow.status} · Consigne : ${temp(s.target)}</div>`,
+            );
+            break;
+          case 'plan':
+          case 'quietPlan':
+            html = plan();
+            break;
+          case 'errors':
+            html = screen(
+              'Journal des alarmes',
+              `<div class="note info">${s.alarm ? '<strong class="warn">E03 · Détecteur de débit</strong><br>14/07 · 14:32 · En cours' : 'Aucune alarme active.'}</div><div class="details">E08 · Communication avec la carte · 08/07 · 13:44 · Résolue</div>${btn('alarm', s.alarm ? 'Fin de la simulation E03' : 'Simuler un défaut E03')}`,
+            );
+            break;
+          case 'history':
+            html = curves();
+            break;
+          case 'locked':
+            html = `<div class="center" style="height:100%;flex-direction:column;gap:21px">${icon('lock')}<div class="big">Écran verrouillé</div><div>${valuesNow.status} · Eau à ${temp(26)}</div>${btn('unlock', 'Déverrouiller', 'ok')}<div class="details">Code de la maquette : 22</div></div>`;
+            break;
+          case 'unlock':
+            html = screen(
+              'Code de déverrouillage',
+              `<div class="unlock"><div class="center code">${mistake ? 'Réessayez : 22' : pin.padEnd(2, '–')}</div>${[0, 5].map((k) => `<div class="center" style="margin:10px">${[1, 2, 3, 4, 5].map((i) => btn('digit' + ((i + k) % 10), (i + k) % 10)).join('')}</div>`).join('')}<div class="center">${btn('erase', 'Effacer')}${btn('enter', 'Valider', 'ok')}</div></div>`,
+              '',
+              'locked',
+            );
+            break;
+        }
+        lcd.innerHTML = html;
+        $('.led').classList.toggle('off', !s.on);
+        $('#variantName').innerHTML = `<small>STYLE</small>${names[variant]}`;
+        const aide =
+          variant === 'B'
+            ? 'Appuyez sur « Régler », puis sur + et validez.'
+            : 'Appuyez sur +, puis sur « Valider la consigne ».';
+        $('#conseil').innerHTML =
+          s.target === 28
+            ? `<b>Consigne réglée sur ${temp(28)}.</b> L’eau reste à ${temp(26)} dans cette simulation.`
+            : `<b>Essayez de régler l’eau à ${temp(28)}.</b> ${aide}`;
+      }
+      function layout() {
+        const full =
+          zoom ||
+          (document.documentElement.clientHeight < 550 &&
+            document.documentElement.clientWidth > document.documentElement.clientHeight);
+        const w = full ? 800 : 1320,
+          h = full ? 480 : 832;
+        let scale = Math.min(
+          (document.documentElement.clientWidth - (document.documentElement.clientWidth <= 680 ? 22 : 44)) /
+            w,
+          (document.documentElement.clientHeight < 550 &&
+          document.documentElement.clientWidth > document.documentElement.clientHeight
+            ? document.documentElement.clientHeight - 94
+            : Math.max(390, document.documentElement.clientHeight - 314)) / h,
+          full ? 1.32 : 0.82,
+        );
+        $('#area').classList.toggle('zoom', full);
+        $('#area').style.cssText = `width:${w * scale}px;height:${h * scale}px`;
+        $('#machine').style.transform = `scale(${scale})`;
+        $('#zoom').innerHTML =
+          icon(full ? 'home' : 'plus') + (full ? 'Voir sur la pompe' : 'Agrandir l’écran');
+      }
+      function change(dir) {
+        if (['unlock', 'locked'].includes(page)) return;
+        let vs = Object.keys(names);
+        variant = vs[(vs.indexOf(variant) + dir + 3) % 3];
+        try {
+          let u = new URL(location.href);
+          u.searchParams.set('variant', variant);
+          history.replaceState(null, '', u.href);
+        } catch {}
+        page = 'home';
+        draft = null;
+        render();
+      }
+      function act(a) {
+        if (a === 'prev' || a === 'next') return change(a === 'prev' ? -1 : 1);
+        if (a === 'zoom') {
+          zoom = !zoom;
+          return layout();
+        }
+        if (a === 'reset') {
+          s = initial();
+          page = 'home';
+        } else if (a === 'inc' || a === 'dec' || a === 'edit') {
+          draft = Math.max(
+            s.mode === 1 ? 8 : 15,
+            Math.min(32, (draft ?? s.target) + (a === 'inc' ? 0.5 : a === 'dec' ? -0.5 : 0)),
+          );
+          page = 'edit';
+        } else if (a === 'saveTemp') {
+          s.target = draft;
+          page = 'home';
+        } else if (a === 'quiet') {
+          s.quiet = !s.quiet;
+        } else if (a === 'power') {
+          s.on = !s.on;
+        } else if (a === 'alarm') {
+          s.alarm = !s.alarm;
+        } else if (a === 'unit') {
+          s.F = !s.F;
+        } else if (/^mode\d$/.test(a)) {
+          s.mode = +a[4];
+          if (s.mode !== 1 && s.target < 15) s.target = 15;
+          page = 'home';
+        } else if (/^chart\d$/.test(a)) {
+          plot = +a[5];
+        } else if (a === 'plan' || a === 'quietPlan') {
+          if (page !== 'plan') schedule = { timers: s.timers.slice(), flags: s.flags.slice() };
+          page = a;
+        } else if (a === 'savePlan') {
+          if (schedule.flags[0] && schedule.flags[1] && schedule.timers[0] === schedule.timers[1]) {
+            page = 'plan';
+          } else {
+            s.timers = schedule.timers;
+            s.flags = schedule.flags;
+            page = 'home';
+          }
+        } else if (a.startsWith('flag')) {
+          let i = +a[4];
+          schedule.flags[i] = !schedule.flags[i];
+        } else if (/^(earlier|later)/.test(a)) {
+          let i = +a.slice(-1);
+          schedule.timers[i] = (schedule.timers[i] + (a.startsWith('later') ? 1 : 23)) % 24;
+        } else if (a === 'lock' || a === 'locked') {
+          page = 'locked';
+          pin = '';
+        } else if (a === 'unlock' || a === 'erase') {
+          page = 'unlock';
+          pin = '';
+          mistake = false;
+        } else if (a.startsWith('digit')) {
+          mistake = false;
+          if (pin.length < 2) pin += a[5];
+        } else if (a === 'enter') {
+          if (pin === '22') page = 'home';
+          else {
+            mistake = true;
+            pin = '';
+          }
+        } else page = a;
+        if (page !== 'edit') draft = null;
+        render();
+      }
+      document.addEventListener('click', (e) => {
+        let b = e.target.closest('button[data-action]');
+        if (!b || b.disabled) return;
+        let a = b.dataset.action,
+          old = page;
+        act(a);
+        if (e.detail === 0 && old === page) document.querySelector(`[data-action="${a}"]`)?.focus();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]'))
+          return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          change(e.key === 'ArrowRight' ? 1 : -1);
+        } else if (e.key === 'Escape' && !['unlock', 'locked'].includes(page)) act('home');
+      });
+      $('.logo').innerHTML = icon('water') + 'Caléo';
+      $('[data-action=prev]').innerHTML = icon('left');
+      document.querySelector('.switch button:last-child').innerHTML = icon('right');
+      window.addEventListener('resize', layout);
+      render();
+      layout();
+    </script>
+    <style>
+      #machine {
+        background-image: url('facade.jpg');
+      }
+    </style>
+  </body>
+</html>

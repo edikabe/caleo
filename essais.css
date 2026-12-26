@@ -1,0 +1,80 @@
+/* Navigation commune aux deux simulations, distincte des boutons à essayer. */
+.essais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 5px 12px;
+  background: #102e47;
+  color: #fff;
+  line-height: 1.2;
+  font-size: 15px;
+  letter-spacing: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.essais a,
+.essais span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 7px 13px;
+  color: inherit;
+  text-decoration: none;
+}
+.essais a:hover,
+.essais a:focus-visible {
+  background: #234e70;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.essais a:focus-visible {
+  outline: 2px solid #fff;
+}
+.essais span {
+  color: #102e47;
+  background: #fff;
+}
+.essais a:first-child {
+  color: #9feae2;
+}
+.essais b {
+  font-weight: inherit;
+  margin-left: 0.28em;
+}
+@media (max-width: 610px) {
+  .essais {
+    font-size: 14px;
+    gap: 4px;
+    padding: 4px 5px;
+  }
+  .essais span,
+  .essais a {
+    padding: 7px 10px;
+  }
+  .essais b {
+    display: none;
+  }
+}
+@media (max-width: 372px) {
+  .essais {
+    font-size: 13px;
+    gap: 1px;
+  }
+  .essais span,
+  .essais a {
+    padding: 7px 6px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .essais {
+    font-size: 13px;
+    padding: 2px 6px;
+  }
+  .essais span,
+  .essais a {
+    min-height: 31px;
+  }
+}

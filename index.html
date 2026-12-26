@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="author" content="Edikabe" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Caléo · Commande piscine | Prototype</title>
+    <title>Caléo · Essai 2 · Sur téléphone</title>
     <style>
       :root {
         --ink: #122f47;
@@ -1651,14 +1651,36 @@
           display: none;
         }
       }
+      .meaning {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      @media (max-width: 510px) {
+        .title .small {
+          max-width: 185px;
+        }
+      }
     </style>
+    <link rel="icon" type="image/svg+xml" href="caleo.svg" />
+    <link rel="stylesheet" href="essais.css" />
   </head>
   <body>
     <div class="preview">
+      <div role="navigation" aria-label="Le projet et les deux essais" class="essais">
+        <a href="projet/">← Le projet<b>et les deux essais</b></a>
+        <a href="ecran/">1 · Écran<b>sur la pompe</b></a>
+        <span aria-current="page">2 · Téléphone</span>
+      </div>
       <header><div class="top wrap" id="head"></div></header>
       <main class="wrap" id="main"></main>
     </div>
-    <div id="switch" role="group" class="switcher row" aria-label="Comparer les maquettes"></div>
+    <div
+      id="switch"
+      role="group"
+      class="switcher row"
+      aria-label="Changer la présentation du téléphone"
+    ></div>
     <dialog id="modal"></dialog>
     <div class="toast" role="status" id="toast"></div>
     <template id="landscape"
@@ -1941,19 +1963,19 @@
               '',
             )}</nav><div class="row tools">${btn('demo', icon('demo') + 'Simulation', 'pill')}${ico('alarms', 'bell', 'Journal des alarmes', error() ? 'signal' : '')}${ico('settings', 'gear', 'Réglages')}</div>`;
         $('#switch').innerHTML =
-          ico('prev', 'left', 'Maquette précédente') +
-          btn('variants', `<small>VUE ${variant}</small>${variants[variant]}`) +
-          ico('next', 'right', 'Maquette suivante');
+          ico('prev', 'left', 'Style précédent') +
+          btn('variants', `<small>STYLE</small>${variants[variant]}`) +
+          ico('next', 'right', 'Style suivant');
       }
       function intro() {
-        return `<div class="between title"><div><h1>${screen === 'home' ? 'Ma piscine' : screen === 'plan' ? 'Horaires' : 'Historique'}</h1><div class="small">Hayward EnergyLine Pro · ENPI6M</div></div>${btn('clock', icon('clock') + clock(), 'clock', 'aria-label="Date et heure de la PAC"')}</div>`;
+        return `<div class="between title"><div><h1>${screen === 'home' ? 'Ma piscine' : screen === 'plan' ? 'Horaires' : 'Historique'}</h1><div class="small">${screen === 'home' ? 'Aucune pompe connectée' : 'Données fictives · Hayward ENPI6M'}</div></div>${btn('clock', icon('clock') + clock(), 'clock', 'aria-label="Date et heure de la pompe"')}</div>`;
       }
       function banner() {
         return offline() || error()
           ? btn(
               offline() ? 'demo' : 'alarms',
               icon('alert', 'flash') +
-                `<span><b>${offline() ? 'Liaison avec la PAC perdue' : 'E03 · Défaut du détecteur de débit'}</b><small>${offline() ? 'Mesures indisponibles et commandes bloquées.' : 'Défaut simulé · Voir le journal des alarmes'}</small></span>` +
+                `<span><b>${offline() ? 'Liaison avec la pompe perdue' : 'E03 · Défaut du détecteur de débit'}</b><small>${offline() ? 'Mesures indisponibles et commandes bloquées.' : 'Défaut simulé · Voir le journal des alarmes'}</small></span>` +
                 icon('right'),
               'ban',
             )
@@ -2027,7 +2049,7 @@
       }
       function VariantA() {
         return (
-          `<div class="grid"><section class="scene card"><div class="land">${$('#landscape').innerHTML}<div class="reading"><span>${icon('water')}Température de l’eau</span>${degree(inlet(), 'bigtemp')}${statusText()}</div></div>${metrics()}</section><section class="card control"><div class="between"><h2>Consigne</h2>${power()}</div><div class="stepper">${minus()}${degree(offline() ? null : target())}${plus()}</div>${save()}${switches()}${hush()}</section></div>` +
+          `<div class="grid"><section class="scene card"><div class="land">${$('#landscape').innerHTML}<div class="reading"><span>${icon('water')}Température de l’eau</span>${degree(inlet(), 'bigtemp')}${statusText()}</div></div>${metrics()}</section><section class="card control"><div class="between"><h2>Consigne <small class="meaning">Température souhaitée</small></h2>${power()}</div><div class="stepper">${minus()}${degree(offline() ? null : target())}${plus()}</div>${save()}${switches()}${hush()}</section></div>` +
           quick()
         );
       }
@@ -2200,7 +2222,7 @@
         const d = now();
         show(
           'Date et heure',
-          `<form class="col" id="dateForm"><label class="field">Date de la PAC<input name="date" type="date" min="2000-01-01" max="2099-12-31" required value="${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}"></label><label class="field">Heure locale<input name="hour" type="time" step="1" required value="${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}"></label><p class="small">Cette horloge fictive pilote les horaires de la maquette uniquement.</p><button class="action primary" ${disabled()}>Enregistrer</button></form>`,
+          `<form class="col" id="dateForm"><label class="field">Date de la pompe<input name="date" type="date" min="2000-01-01" max="2099-12-31" required value="${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}"></label><label class="field">Heure locale<input name="hour" type="time" step="1" required value="${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}"></label><p class="small">Cette horloge fictive pilote les horaires de la maquette uniquement.</p><button class="action primary" ${disabled()}>Enregistrer</button></form>`,
         );
         $('#dateForm').onsubmit = (e) => {
           e.preventDefault();
@@ -2217,13 +2239,13 @@
       function alerts(confirm = false) {
         show(
           'Journal des alarmes',
-          `<div class="col"><p class="${error() ? 'warning' : 'notice'}">${error() ? 'E03 en cours · Le défaut reste visible jusqu’à sa résolution simulée.' : offline() ? 'PAC hors ligne · Dernières alarmes enregistrées.' : 'Aucune alarme en cours.'}</p><div>${state.events.map((e) => `<div class="log"><b class="code ${e.active ? 'danger' : ''}">${e.code}</b><span><b>${e.code === 'E03' ? 'Défaut du détecteur de débit' : 'Communication carte / écran'}</b><small>${stamp(new Date(e.at))}<br>${e.active ? 'En cours' : 'Résolue'}</small></span></div>`).join('') || '<p class="small">Le journal est vide.</p>'}</div>${state.events.some((e) => !e.active) ? (confirm ? '<p>Effacer les alarmes résolues ?</p><div class="save">' + btn('alarms', 'Annuler', 'action secondary') + btn('erase', 'Effacer', 'action danger') + '</div>' : btn('confirm', 'Effacer les alarmes résolues', 'action secondary')) : ''}${error() ? btn('demo', 'Modifier la simulation', 'action secondary') : ''}</div>`,
+          `<div class="col"><p class="${error() ? 'warning' : 'notice'}">${error() ? 'E03 en cours · Le défaut reste visible jusqu’à sa résolution simulée.' : offline() ? 'Pompe hors ligne · Dernières alarmes enregistrées.' : 'Aucune alarme en cours.'}</p><div>${state.events.map((e) => `<div class="log"><b class="code ${e.active ? 'danger' : ''}">${e.code}</b><span><b>${e.code === 'E03' ? 'Défaut du détecteur de débit' : 'Communication carte / écran'}</b><small>${stamp(new Date(e.at))}<br>${e.active ? 'En cours' : 'Résolue'}</small></span></div>`).join('') || '<p class="small">Le journal est vide.</p>'}</div>${state.events.some((e) => !e.active) ? (confirm ? '<p>Effacer les alarmes résolues ?</p><div class="save">' + btn('alarms', 'Annuler', 'action secondary') + btn('erase', 'Effacer', 'action danger') + '</div>' : btn('confirm', 'Effacer les alarmes résolues', 'action secondary')) : ''}${error() ? btn('demo', 'Modifier la simulation', 'action secondary') : ''}</div>`,
         );
       }
       function scenarios() {
         show(
           'Simulation',
-          `<div class="col"><p class="notice">Aucune connexion à la pompe. Les mesures et commandes sont fictives et disparaissent au rechargement.</p><div class="options">${[
+          `<div class="col"><p class="notice">Aucune connexion à une vraie pompe. Les mesures et commandes sont fictives et disparaissent au rechargement.</p><div class="options">${[
             ['normal', 'water', 'Fonctionnement normal', 'Eau à 26 °C, sans défaut'],
             ['ice', 'snow', 'Dégivrage', 'Afficher le témoin de dégivrage'],
             ['alarm', 'alert', 'Alarme E03', 'Simuler un défaut du détecteur de débit'],
@@ -2362,8 +2384,8 @@
             return;
           case 'variants':
             return show(
-              'Trois maquettes',
-              `<div class="options">${option('viewA', 'water', 'A · Bassin', 'Température de l’eau en premier', variant === 'A')}${option('viewB', 'auto', 'B · Cadran', 'Régler la consigne au premier plan', variant === 'B')}${option('viewC', 'home', 'C · Pupitre', 'Disposition inspirée de l’écran physique', variant === 'C')}</div><p class="small" style="margin-top:16px">Les vues partagent les mêmes paramètres enregistrés. Utilisez aussi les flèches ← et →.</p>`,
+              'Trois styles pour le téléphone',
+              `<div class="options">${option('viewA', 'water', 'Bassin', 'Température de l’eau en premier', variant === 'A')}${option('viewB', 'auto', 'Cadran', 'Régler la consigne au premier plan', variant === 'B')}${option('viewC', 'home', 'Pupitre', 'Disposition inspirée de l’écran physique', variant === 'C')}</div><p class="small" style="margin-top:16px">Les vues partagent les mêmes paramètres enregistrés. Utilisez aussi les flèches ← et →.</p>`,
             );
           case 'modePick':
             return show('Mode de fonctionnement', switches());
@@ -2402,7 +2424,7 @@
             state.on = !state.on;
             draft = null;
             if (!state.on && state.scenario === 'ice') state.scenario = 'normal';
-            notice(state.on ? 'PAC simulée en marche' : 'PAC simulée en veille');
+            notice(state.on ? 'Pompe simulée en marche' : 'Pompe simulée en veille');
             break;
           case 'quiet':
             state.quiet = !state.quiet;
@@ -2414,7 +2436,7 @@
           case 'apply':
             if (draft !== null) state.target = draft;
             draft = null;
-            notice('Consigne simulée : ' + value(state.target));
+            notice('Température demandée : ' + value(state.target));
             break;
           case 'cancel':
             draft = null;

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Edikabe" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Caléo · Une pompe à chaleur, deux façons de régler l’eau</title>
+    <meta
+      name="description"
+      content="L’écran de la pompe à chaleur de piscine de mon père est en panne. Essayez deux commandes simulées : un nouvel écran sur la pompe ou le téléphone depuis la maison."
+    />
+    <link rel="icon" href="../caleo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://edikabe.github.io/caleo/projet/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Caléo · L’écran est en panne. Comment régler la piscine ?" />
+    <meta
+      property="og:description"
+      content="L’histoire d’une panne et deux maquettes à essayer, sans rien installer ni agir sur une vraie pompe."
+    />
+    <meta property="og:image" content="https://edikabe.github.io/caleo/projet/montage.webp" />
+    <meta property="og:image:alt" content="Photomontage du nouvel écran Caléo sur la pompe" />
+    <link rel="stylesheet" href="projet.css" />
+  </head>
+  <body id="haut">
+    <a class="skip" href="#essais">Aller aux deux essais</a>
+    <header class="wrap">
+      <a class="brand" href="#haut"><img src="../caleo.svg" width="40" height="40" alt="" />Caléo</a>
+      <nav aria-label="Dans cette page">
+        <a href="#essais">Essayer</a><a href="#histoire">L’histoire</a><a href="#questions">Questions</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="titre">
+        <div class="art" aria-hidden="true"></div>
+        <div class="copy">
+          <p class="rubric">La piscine de mon père</p>
+          <h1 id="titre">L’écran est en panne.<br /><span>Comment régler l’eau&nbsp;?</span></h1>
+          <p>
+            La pompe à chaleur fonctionne encore, mais son écran ne répond plus. Remplacer la commande
+            d’origine coûte trop cher. Alors on a imaginé deux façons de régler la température.
+          </p>
+        </div>
+      </section>
+      <section class="wrap section" id="essais" aria-labelledby="tester">
+        <div class="heading">
+          <h2 id="tester">À vous d’essayer</h2>
+          <p class="simulation">Simulation · Aucune pompe connectée</p>
+        </div>
+        <p class="task">
+          L’eau est à <strong>26&nbsp;°C</strong>. Demandez <strong>28&nbsp;°C</strong> sur
+          <a href="../ecran/">l’écran tactile</a>, puis sur <a href="../">le téléphone</a>. Cette température
+          souhaitée s’appelle la «&nbsp;consigne&nbsp;».
+        </p>
+        <div class="choices">
+          <a class="choice local" href="../ecran/" aria-labelledby="sur-place lien-ecran">
+            <div class="picture">
+              <img
+                src="montage.webp"
+                width="1100"
+                height="693"
+                alt="Photomontage du nouvel écran tactile en façade de la pompe"
+              />
+            </div>
+            <div class="choice-text">
+              <h3 id="sur-place"><span class="number">1</span> Sur la pompe</h3>
+              <p>
+                Ouvrez le volet et touchez le nouvel écran. Les mêmes gestes qu’avant, sans téléphone ni
+                Wi-Fi. Il faut aller au jardin pour chaque réglage.
+              </p>
+              <span class="button" id="lien-ecran"
+                >Essayer l’écran tactile <span aria-hidden="true">→</span></span
+              >
+            </div>
+          </a>
+          <a class="choice remote" href="../" aria-labelledby="maison lien-telephone">
+            <div class="picture pool">
+              <div class="phone">
+                <img
+                  src="mobile.webp"
+                  width="624"
+                  height="1232"
+                  alt="Caléo sur un téléphone, avec la température mesurée et les boutons de réglage"
+                />
+              </div>
+              <svg class="signal" viewBox="0 0 100 80" aria-hidden="true">
+                <path
+                  d="M10 26 Q50 -7 90 26 M25 43 Q50 23 75 43 M40 60 Q50 53 60 60"
+                  stroke="currentColor"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <div class="choice-text">
+              <h3 id="maison"><span class="number">2</span> Depuis la maison</h3>
+              <p>
+                Ouvrez Caléo sur votre téléphone, sans rien installer. Un petit boîtier près de la pompe
+                ferait le lien avec le Wi-Fi de la maison.
+              </p>
+              <span class="button" id="lien-telephone"
+                >Essayer sur téléphone <span aria-hidden="true">→</span></span
+              >
+            </div>
+          </a>
+        </div>
+        <p class="tip">
+          <strong>Pour comparer :</strong> appuyez une fois sur <b>+</b> pour passer de 27,5 à 28&nbsp;°C,
+          puis validez. L’eau reste à 26&nbsp;°C : seul le réglage change. Les deux essais sont indépendants
+          et fonctionnent aussi sur ordinateur.
+        </p>
+      </section>
+      <div class="journal">
+        <section id="histoire" class="wrap section story" aria-labelledby="titre-histoire">
+          <div class="story-head">
+            <p class="rubric">L’histoire de Caléo</p>
+            <h2 id="titre-histoire">Garder la pompe, remplacer la commande.</h2>
+            <p>
+              Avant d’acheter quoi que ce soit, je voulais savoir ce qui était vraiment en panne et ce que mon
+              père aimerait retrouver.
+            </p>
+            <figure>
+              <img
+                src="modele.webp"
+                loading="lazy"
+                width="580"
+                height="452"
+                alt="Extrait de la plaque de la pompe à chaleur : modèle ENPI6M"
+              />
+              <figcaption>
+                Le détail qui a tout changé : c’est un <b>I</b> avant le 6, pas le chiffre 1.
+              </figcaption>
+            </figure>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Retrouver la bonne notice</h3>
+              <p>
+                Deux modèles portent presque le même nom. La plaque de la pompe indique
+                <strong>Hayward ENPI6M</strong>. La notice d’un modèle plus récent, avec un A à la fin, ne
+                correspondait pas à notre machine.
+              </p>
+            </li>
+            <li>
+              <h3>Comprendre le rôle de l’écran</h3>
+              <p>
+                Le boîtier ne fait pas qu’afficher des chiffres. Il échange des messages avec la pompe, un peu
+                comme une télécommande qui reçoit aussi des réponses. On part donc du principe qu’il faut
+                remplacer <strong>tout le boîtier</strong>, sans compter sur l’ancien.
+              </p>
+            </li>
+            <li>
+              <h3>Repartir des gestes du quotidien</h3>
+              <p>
+                Lire la température, la régler, choisir les heures de marche et réduire le bruit le soir. On a
+                repris ces gestes dans les deux maquettes. Les valeurs sont inventées pour pouvoir tout
+                essayer sans risque.
+              </p>
+            </li>
+            <li>
+              <h3>Choisir la première piste à tester</h3>
+              <p>
+                Je préfère le téléphone : pas besoin de traverser le jardin ni d’acheter un écran capable de
+                résister à la pluie. Mais la pompe se trouve à une trentaine de mètres de la maison.
+                <strong>Est-ce que le Wi-Fi va jusque-là&nbsp;?</strong>
+              </p>
+            </li>
+          </ol>
+        </section>
+      </div>
+      <section class="wrap section progress" aria-labelledby="suite">
+        <div>
+          <p class="rubric">Et maintenant&nbsp;?</p>
+          <h2 id="suite">Deux vérifications avant de se décider</h2>
+        </div>
+        <div class="checks">
+          <div>
+            <h3>Pour le téléphone : vérifier la portée</h3>
+            <p>
+              On commencera par tester le Wi-Fi dans le jardin, avec un appareil indépendant de la pompe. Si
+              la liaison n’est pas fiable, l’écran sur place garde son intérêt.
+            </p>
+          </div>
+          <div>
+            <h3>Pour les deux : vérifier que la pompe comprend</h3>
+            <p>
+              Le but : demander 28&nbsp;°C et vérifier que la pompe a bien reçu la demande. Il reste à
+              comprendre les messages exacts qu’elle attend et à les tester sur du matériel séparé de la
+              pompe. <strong>Aucune des deux solutions n’est validée sur la machine.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section questions" id="questions" aria-labelledby="faq">
+        <h2 id="faq">Questions fréquentes</h2>
+        <details>
+          <summary>Est-ce que je peux changer la température d’une vraie piscine ici&nbsp;?</summary>
+          <p>
+            Non. Ces pages ne se connectent à aucun appareil. Les réglages restent dans votre navigateur le
+            temps de l’essai. Rechargez la page pour recommencer.
+          </p>
+        </details>
+        <details>
+          <summary>Pourquoi ne pas utiliser tout simplement une application&nbsp;?</summary>
+          <p>
+            Sur notre installation, il n’y a pas de module Wi-Fi. Un téléphone seul ne peut donc pas lui
+            parler. Dans la deuxième solution, un nouveau boîtier remplacerait la commande en panne et
+            transmettrait les demandes du téléphone à la pompe.
+          </p>
+        </details>
+        <details>
+          <summary>Faudrait-il laisser son téléphone allumé&nbsp;?</summary>
+          <p>
+            Non, c’est le but du petit boîtier. Il devrait rester autonome et garder les réglages même si le
+            téléphone est éteint. Si le Wi-Fi se coupe, il faudra attendre son retour pour régler l’eau depuis
+            la maison. Ce comportement reste à tester.
+          </p>
+        </details>
+        <details>
+          <summary>Et sans Internet&nbsp;?</summary>
+          <p>
+            Cette démonstration publique est en ligne. Pour la future installation, on vise un fonctionnement
+            sur le seul réseau de la maison, sans compte ni abonnement. On ne prévoit pas de commander la
+            pompe depuis l’extérieur de la propriété.
+          </p>
+        </details>
+        <details>
+          <summary>Quelle solution coûterait le moins cher&nbsp;?</summary>
+          <p>
+            Le téléphone évite d’acheter un écran pour l’extérieur. Mais il faut toujours un boîtier et
+            peut-être de quoi améliorer le Wi-Fi. On n’a pas encore de prix fiable à comparer.
+          </p>
+        </details>
+        <details>
+          <summary>Où trouver la notice de cette pompe&nbsp;?</summary>
+          <p>
+            Dans la
+            <a
+              href="https://www.hayward.fr/document/108/notices-technique-pompe-a-chaleur-energyline-pro-i-r32.pdf"
+              >notice Hayward de 2019 (PDF, 28&nbsp;Mo)</a
+            >, la partie française décrit la commande aux pages 13 à 20 et les courbes à la page 31. Il s’agit
+            des numéros imprimés. Caléo est un projet indépendant, pas un produit Hayward.
+          </p>
+        </details>
+        <p class="safety">
+          <strong>Ces maquettes servent à comparer des idées.</strong> Ne les utilisez pas pour modifier une
+          pompe. N’ouvrez pas le boîtier électrique et ne contournez aucune sécurité.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Caléo · Un projet d’Edikabe</span><a href="https://github.com/edikabe/caleo">Code sur GitHub</a
+        ><a href="#essais">Revoir les deux essais ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

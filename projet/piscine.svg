@@ -1,0 +1,91 @@
+<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0.85" y2=".5">
+            <stop stop-color="#e5f6ff"></stop>
+            <stop offset=".62" stop-color="#bee6fb"></stop>
+            <stop offset="1" stop-color="#a2dbfa"></stop>
+          </linearGradient>
+          <linearGradient id="pool" x2=".15" y2="1">
+            <stop stop-color="#5edce5"></stop>
+            <stop offset=".5" stop-color="#21bfd8"></stop>
+            <stop offset="1" stop-color="#028dbe"></stop>
+          </linearGradient>
+          <linearGradient id="steel">
+            <stop stop-color="#478ba6"></stop>
+            <stop offset=".2" stop-color="#a3c6d6"></stop>
+            <stop offset=".49" stop-color="#f8fdff"></stop>
+            <stop offset=".83" stop-color="#e3f2f8"></stop>
+            <stop offset="1" stop-color="#5e859b"></stop>
+          </linearGradient>
+          <linearGradient id="haze" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity="0"></stop>
+            <stop offset="1" stop-color="#fffcea" stop-opacity=".87"></stop>
+          </linearGradient>
+          <pattern id="glints" width="145" height="42" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+            <path d="M6 4h13m50 3h31m-58 6h12m-27 4h10m46 4h33M9 29h54m12 6h6m42-2h32m-48 5h11" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity=".4"></path>
+            <path d="M0 25q27-5 55 0t59 0t50 1M-4 9q20-6 44 0t55 0t50 0" stroke="#047fbe" stroke-width="2" opacity=".24" fill="none"></path>
+          </pattern>
+          <g id="pine">
+            <path d="M-2 0L-1-119H1L3 0Z" fill="#455457"></path>
+            <path d="M-2-9C-24-9-13-102-2-139Q1-147 3-139C11-113 26-9-2-9" fill="#105455"></path>
+            <path d="M-7-21C-17-44-11-108-2-139Q2-147 1-129Q-6-82-7-21" fill="#208275"></path>
+          </g>
+          <g id="chair">
+            <path d="M5-5L0 8M73-5L78 8" stroke="#764e3b" stroke-width="3"></path>
+            <path d="M-4-8H54L79-37L86-33L60-3H-4Z" fill="#bb6941"></path>
+            <path d="M-4-11H54L77-39L81-36L58-6H-4Z" fill="#fff8e9"></path>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h640v222H0z"></path>
+        <path fill="url(#haze)" d="M0 67h640v158H0z"></path>
+        <circle cx="447" cy="69" r="47" fill="#fff9e6" opacity=".22"></circle>
+        <circle cx="447" cy="69" r="33" fill="#fffcef"></circle>
+        <path d="M309 75q8-2 13 5 5-11 13-9M340 59q5 0 9 4 3-6 8-7M361 89q7-3 10 3 6-7 12-6" stroke="#4491b5" fill="none" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M0 185C120 179 110 194 228 174S367 119 422 136 567 122 640 111V218H0Z" fill="#a8d5e0"></path>
+        <path d="M120 189C252 179 285 185 346 160S482 149 521 108 596 117 640 109V222H0Z" fill="#7bbcc8"></path>
+        <path d="M292 196C324 164 420 187 488 146S563 172 640 133V238H292Z" fill="#458e9a"></path>
+        <path fill="#d5eaed" d="M0 191H358L292 223H0Z"></path>
+        <path fill="#b7d9de" d="M0 201h312v20H0z"></path>
+        <g fill="#f4f4e3">
+          <path d="M307 190v-14h28v14M345 183v-18h12v18M370 178v-16h25v16M402 174v-19h24v19"></path>
+          <path fill="#d8865d" d="M305 176l15-7 17 7M368 162l15-6 14 6M400 155l14-6 14 6"></path>
+        </g>
+        <g fill="#246c65">
+          <ellipse cx="405" cy="194" rx="99" ry="17"></ellipse>
+          <ellipse cx="464" cy="182" rx="42" ry="29"></ellipse>
+          <ellipse cx="527" cy="180" rx="55" ry="37"></ellipse>
+          <ellipse cx="603" cy="166" rx="55" ry="30"></ellipse>
+          <ellipse cx="188" cy="209" rx="100" ry="15"></ellipse>
+          <ellipse cx="55" cy="202" rx="100" ry="18"></ellipse>
+        </g>
+        <use href="#pine" transform="translate(575 182) scale(.74 .8)"></use>
+        <use href="#pine" transform="translate(601 187) scale(1.05)"></use>
+        <use href="#pine" transform="translate(631 184) scale(1.1 1.24)"></use>
+        <path fill="#1f7870" d="M328 209Q339 175 369 187Q380 157 404 174Q416 162 429 189Q486 162 531 196Q585 155 640 185V221H328Z"></path>
+        <path d="M0 207H640V234H0Z" fill="#fff6df"></path>
+        <path d="M333 207H640V213H333Z" fill="#d6be9f"></path>
+        <g transform="translate(512 200)">
+          <ellipse cx="5" cy="9" rx="106" ry="5" fill="#947150" opacity=".32"></ellipse>
+          <path d="M0 8v-97" stroke="#9b613d" stroke-width="3.5"></path>
+          <path fill="#fff5e3" d="M-80-48L0-85L80-48Z"></path>
+          <path fill="#ef8555" d="M-80-48L0-85L-47-48M-15-48L0-85L16-48M46-48L0-85L80-48Z"></path>
+          <path d="M-80-48H80V-42H-80Z" fill="#e6d3b3"></path>
+          <path fill="#c25834" d="M-80-48h33v6h-33zm65 0h31v6h-31zm61 0h34v6h-34z"></path>
+          <use href="#chair" transform="translate(-106 0) scale(.87)"></use>
+          <use href="#chair" transform="translate(16 0) scale(.89)"></use>
+        </g>
+        <path d="M0 215H640V320H0Z" fill="url(#pool)"></path>
+        <path d="M0 215H640V320H0Z" fill="url(#glints)"></path>
+        <path d="M0 215H640M0 218H640" stroke="#fff" opacity=".7" stroke-width="2"></path>
+        <g fill="#caeff6" opacity=".32">
+          <path d="M397 226h110l-61 7 39 5-85 8 42-9-55-3zM214 265l124-12-47 10 71 1-12 5-137 5 39-8zM106 296l81-12 12 3 94 0-160 11z"></path>
+        </g>
+        <path d="M555 215L383 320H640V215Z" fill="#006d9c" opacity=".32"></path>
+        <path d="M585 215L468 320H640V215Z" fill="#f5ebd6"></path>
+        <path d="M585 215L469 320H449L573 215Z" fill="#b6c8c9"></path>
+        <path d="M585 215L468 320" stroke="#fff" stroke-width="5"></path>
+        <path d="M578 224L640 226M551 246L640 252M511 282L640 293" stroke="#c5ac8a" stroke-width="2" opacity=".55"></path>
+        <g stroke="#6e9da8" fill="none" stroke-width="6"><path d="M502 314l75-8M503 299l74-9"></path></g>
+        <g stroke="url(#steel)" stroke-linecap="round" stroke-width="9" fill="none">
+          <path d="M550 310v-42c0-22-35-20-35 5v55M619 299v-40c0-24-34-22-34 2v64"></path>
+        </g></svg>

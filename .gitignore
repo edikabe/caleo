@@ -1,0 +1,6 @@
+# Les originaux et le dossier de travail ne font pas partie du site public.
+.DS_Store
+/docs/
+etiquette.jpg
+ecran-enpi6m.png
+caleo-papa.*
