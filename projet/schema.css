@@ -1,8 +1,105 @@
-#fonctionnement {
-  border-top: 1px solid var(--line);
+html:has(#schema-modal[open]) {
+  overflow: hidden;
 }
-#fonctionnement .heading {
-  margin-top: 8px;
+#schema-modal {
+  color: var(--ink);
+  background: white;
+  border: none;
+  padding: 0;
+  border-radius: 24px;
+  width: min(914px, 94vw);
+  max-width: none;
+  max-height: 93vh;
+  /* Le haut de la fenêtre reste fixe quand une explication change de longueur. */
+  margin: max(3.5dvh, 50dvh - 405px) auto auto;
+  max-height: min(93dvh, 50dvh + 390px);
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 85px #0823374d;
+}
+#schema-modal::backdrop {
+  background: #0e253f9c;
+  backdrop-filter: blur(4px);
+}
+#fonctionnement {
+  --space: clamp(14px, 2.5vw, 26px);
+  padding: 0 var(--space) var(--space);
+}
+.schema-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 19px 0 12px;
+  background: white;
+}
+.schema-head h2 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  margin-top: 3px;
+}
+.schema-head .rubric {
+  font-size: 12px;
+}
+.schema-head button {
+  border: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #edf4f8;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.schema-head button:hover {
+  background: #dcecf6;
+}
+.schema-head button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+#schema-modal .devices {
+  padding-block: 12px;
+}
+#schema-modal .walkthrough {
+  padding: clamp(14px, 2vw, 19px);
+}
+#schema-modal .walkthrough h3 {
+  font-size: 20px;
+}
+#schema-modal .limits {
+  line-height: 1.38;
+  font-size: 14px;
+}
+@media (max-width: 530px) {
+  #schema-modal {
+    border-radius: 16px;
+    width: 96vw;
+    margin-top: max(2dvh, 50dvh - 405px);
+    max-height: min(96dvh, 50dvh + 390px);
+  }
+  #fonctionnement {
+    --space: 10px;
+  }
+  .schema-head {
+    padding: 12px 3px 10px;
+  }
+  #schema-modal .task {
+    font-size: 15px;
+    line-height: 1.4;
+    padding-inline: 3px;
+    margin-bottom: 12px;
+  }
+  #schema-modal .walkthrough {
+    padding: 14px 10px;
+  }
+  #schema-modal .try-mobile,
+  #schema-modal .limits {
+    margin-inline: 3px;
+  }
 }
 .schema {
   --flow: var(--blue);
@@ -373,10 +470,7 @@
     font-size: 12.5px;
   }
   #fonctionnement .rubric {
-    font-size: 12px;
-  }
-  #titre-schema {
-    font-size: min(7.7vw, 28px);
+    font-size: 11px;
   }
 }
 

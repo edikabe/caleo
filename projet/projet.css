@@ -168,7 +168,14 @@ section {
 }
 .heading {
   gap: 12px;
+  align-items: flex-end;
   flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+#tester .rubric {
+  display: block;
+  line-height: 1.4;
+  margin-bottom: 6px;
 }
 .simulation {
   gap: 8px;
@@ -183,12 +190,9 @@ section {
   border-radius: 50%;
   background: #0b8d7c;
 }
-.task a {
-  font-weight: 600;
-}
 .task {
-  font-size: 18px;
-  margin: 12px 0 21px;
+  font-size: 16px;
+  margin-bottom: 15px;
 }
 .choices {
   display: grid;
@@ -348,13 +352,17 @@ section {
 }
 .explain {
   position: relative;
-  padding: 10px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 0;
 }
 .try-mobile {
   --accent: var(--blue);
-  margin-top: 21px;
+  margin-top: 14px;
   justify-content: space-between;
-  gap: 15px;
+  gap: 12px;
+  font-size: 15px;
 }
 .try-mobile p {
   flex: 1 1 385px;
@@ -530,9 +538,6 @@ footer a {
   .progress {
     gap: 5%;
   }
-  .task {
-    font-size: 17px;
-  }
   .choice h3 {
     font-size: 24px;
   }
@@ -633,10 +638,8 @@ footer a {
     gap: 8px;
   }
   .heading {
-    gap: 7px;
-  }
-  .task {
-    margin: 11px 0 18px;
+    margin-bottom: 15px;
+    gap: 10px;
   }
   .simulation {
     font-size: 14px;
@@ -701,8 +704,7 @@ footer a {
   .choice h3 {
     font-size: 23px;
   }
-  .choice p,
-  .task {
+  .choice p {
     font-size: 16.5px;
   }
   .number {
@@ -761,15 +763,23 @@ footer a {
     font-size: 21px;
   }
 }
-@media (min-width: 761px) and (max-width: 1040px) {
+@media (min-width: 761px) and (max-width: 1070px) {
   .choice-actions {
     gap: 12px;
   }
   .choice-actions .button {
-    padding-inline: 12px;
-    gap: 10px;
+    padding-inline: 10px;
+    gap: 7px;
   }
   .choice-actions a {
     font-size: 15px;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .choice-actions a {
+    font-size: 14px;
+  }
+  .explain svg {
+    display: none;
   }
 }

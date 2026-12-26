@@ -14,7 +14,7 @@
     <title>Caléo · Moderniser la commande d’une pompe à chaleur de piscine</title>
     <meta
       name="description"
-      content="Gardez votre pompe à chaleur de piscine et modernisez sa commande. Comparez deux prototypes Caléo : écran tactile sur la pompe et pilotage sur téléphone."
+      content="L’écran de votre pompe à chaleur de piscine ne répond plus ? Découvrez les deux solutions à l’étude avec Caléo : un nouvel écran ou le pilotage sur téléphone."
     />
     <link rel="icon" href="caleo.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://edikabe.github.io/caleo/" />
@@ -29,14 +29,26 @@
     <link rel="stylesheet" href="projet/projet.css" />
     <link rel="stylesheet" href="projet/schema.css" />
     <script defer src="projet/schema.js"></script>
+    <noscript>
+      <style>
+        #schema-modal:has(:target) {
+          display: block;
+          position: static;
+          max-height: none;
+        }
+        .schema-head form {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body id="haut">
-    <a class="skip" href="#essais">Comparer les deux commandes</a>
+    <a class="skip" href="#essais">Découvrir les deux solutions</a>
     <header class="wrap">
       <a class="brand" href="#haut"><img src="caleo.svg" width="40" height="40" alt="" />Caléo</a>
       <nav aria-label="Dans cette page">
-        <a href="#essais">Essayer</a><a href="#fonctionnement">Schéma</a> <a href="#histoire">Démarche</a
-        ><a href="#questions">Questions</a>
+        <a href="#essais">Solutions</a><a href="#fonctionnement" aria-haspopup="dialog">Schéma</a>
+        <a href="#histoire">Démarche</a><a href="#questions">Questions</a>
       </nav>
     </header>
     <main>
@@ -53,14 +65,12 @@
       </section>
       <section class="wrap section" id="essais" aria-labelledby="tester">
         <div class="heading">
-          <h2 id="tester">Comparez les deux interfaces</h2>
+          <h2 id="tester">
+            <span class="rubric">L’écran ne répond plus&nbsp;?</span>
+            Deux façons de reprendre la main
+          </h2>
           <p class="simulation">Démonstrations · Aucune pompe connectée</p>
         </div>
-        <p class="task">
-          L’eau est à <strong>26&nbsp;°C</strong>. Réglez la température souhaitée sur
-          <strong>28&nbsp;°C</strong>, d’abord sur <a href="ecran/">l’écran tactile</a>, puis sur
-          <a href="mobile/">le téléphone</a>.
-        </p>
         <div class="choices">
           <a class="choice local" href="ecran/" aria-labelledby="sur-place lien-ecran">
             <div class="picture">
@@ -72,10 +82,10 @@
               />
             </div>
             <div class="choice-text">
-              <h3 id="sur-place"><span class="number">1</span> Écran tactile</h3>
+              <h3 id="sur-place"><span class="number">1</span> Un nouvel écran tactile</h3>
               <p>
-                Retrouvez les commandes directement sur la pompe. L’écran affiche côte à côte la température
-                de l’eau et la température souhaitée, sans téléphone ni Wi-Fi.
+                Gardez vos habitudes. Un écran tactile remplacerait la commande en panne, directement sur la
+                pompe. Réglez la température sur place, sans téléphone ni Wi-Fi.
               </p>
               <span class="button" id="lien-ecran"
                 >Essayer l’écran tactile <span aria-hidden="true">→</span></span
@@ -103,83 +113,42 @@
               </svg>
             </div>
             <div class="choice-text">
-              <h3 id="maison"><span class="number">2</span> Pilotage sur téléphone</h3>
+              <h3 id="maison"><span class="number">2</span> Votre téléphone</h3>
               <p>
-                Consultez la température depuis la maison et programmez le mode silencieux pour la soirée. La
-                démonstration s’ouvre dans votre navigateur, sans application à installer.
+                Réglez le chauffage depuis la maison, sans application à installer. Un petit boîtier sous le
+                capot de la pompe ferait le lien avec votre Wi-Fi.
               </p>
               <div class="choice-actions">
                 <a class="button remote" href="mobile/"
-                  >Essayer la version mobile <span aria-hidden="true">→</span></a
+                  >Essayer sur mobile <span aria-hidden="true">→</span></a
                 >
-                <a class="explain" href="#fonctionnement">Voir le schéma <span aria-hidden="true">↓</span></a>
+                <a class="explain" href="#fonctionnement" aria-haspopup="dialog"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="8" width="7" height="8" rx="1.5" />
+                    <rect x="15" y="2" width="7" height="7" rx="1.5" />
+                    <rect x="15" y="15" width="7" height="7" rx="1.5" />
+                    <path d="M9 12h3M15 5.5h-3v13h3" />
+                  </svg>
+                  Voir le schéma</a
+                >
               </div>
             </div>
           </article>
         </div>
         <p class="tip">
-          <strong>Comment faire&nbsp;?</strong> La «&nbsp;consigne&nbsp;» indique la température souhaitée.
-          Appuyez sur <b>+</b> pour la faire passer de 27,5 à 28&nbsp;°C, puis validez. La température mesurée
-          reste à 26&nbsp;°C. Les deux simulations fonctionnent aussi sur ordinateur.
+          <strong>À vous d’essayer.</strong> Dans la démo de votre choix, appuyez sur <b>+</b> puis validez.
+          La température souhaitée, appelée «&nbsp;consigne&nbsp;», passe de 27,5 à 28&nbsp;°C. L’eau reste à
+          26&nbsp;°C.
         </p>
-      </section>
-      <section id="fonctionnement" class="wrap section" aria-labelledby="titre-schema">
-        <p class="rubric">Solution 2 · Schéma interactif</p>
-        <div class="heading">
-          <h2 id="titre-schema">Du téléphone à la pompe</h2>
-          <p class="simulation">Simulation · Aucune pompe connectée</p>
-        </div>
-        <p class="task">
-          Le petit boîtier Caléo serait logé <strong>à l’intérieur de la pompe à chaleur</strong>, sous son
-          capot. Il recevrait vos réglages par le Wi-Fi de la maison, sans passer par Internet. Un court câble
-          le relierait au connecteur de commande de la pompe.
-        </p>
-        <div class="schema">
-          <div class="garden" aria-hidden="true">
-            <img src="projet/jardin.svg" width="1000" height="300" alt="" loading="lazy" />
-            <noscript>
-              <span class="display">28°</span>
-              <span class="inside">Caléo<span> sous le capot</span></span>
-              <div class="link wifi"><span>Wi-Fi</span></div>
-              <div class="link wire"><span>Câble</span></div>
-              <span class="probe">?</span>
-            </noscript>
-          </div>
-          <noscript>
-            <div class="protocol">
-              <span
-                ><strong>Protocole à l’étude.</strong> Les messages à échanger avec la pompe restent à
-                identifier.</span
-              >
-            </div>
-          </noscript>
-          <div class="walkthrough">
-            <div role="status" aria-atomic="true">
-              <h3>Et si on demandait 28&nbsp;°C&nbsp;?</h3>
-              <p>
-                La consigne part du téléphone vers la pompe. La température mesurée fait le chemin
-                inverse.<span hidden> Essayez aussi de couper le Wi-Fi dans le schéma.</span>
-              </p>
-            </div>
-            <div class="schema-actions" hidden>
-              <button type="button" class="advance">
-                <span>Demander 28 °C</span> <b aria-hidden="true">→</b>
-              </button>
-              <button type="button" class="connection">Couper le Wi-Fi</button>
-            </div>
-          </div>
-        </div>
-        <p class="limits">
-          Schéma non à l’échelle. Le connecteur réel, la place disponible et la réception Wi-Fi sous le capot,
-          à environ 30&nbsp;m de la maison, <a href="#suite">restent à vérifier</a>.
-        </p>
-        <div class="try-mobile">
-          <p>
-            <strong>À vous de jouer.</strong> Dans la démo, validez votre consigne, puis ouvrez
-            «&nbsp;Schéma&nbsp;» pour suivre le trajet de votre réglage.
-          </p>
-          <a class="button" href="mobile/">Essayer sur téléphone <span aria-hidden="true">→</span></a>
-        </div>
       </section>
       <div class="journal">
         <section id="histoire" class="wrap section story" aria-labelledby="titre-histoire">
@@ -294,7 +263,7 @@
           <p>
             Le boîtier devra conserver les réglages et fonctionner sans téléphone. En cas de coupure du Wi-Fi,
             le pilotage depuis la maison sera indisponible jusqu’au retour du réseau. Ce fonctionnement reste
-            à vérifier. <a href="#fonctionnement">Simuler une coupure de Wi-Fi</a>.
+            à vérifier. <a href="#fonctionnement" aria-haspopup="dialog">Simuler une coupure de Wi-Fi</a>.
           </p>
         </details>
         <details>
@@ -332,8 +301,84 @@
     <footer>
       <div class="wrap">
         <span>Caléo · Un projet d’Edikabe</span><a href="https://github.com/edikabe/caleo">Code sur GitHub</a
-        ><a href="#essais">Comparer les deux interfaces ↑</a>
+        ><a href="#essais">Revoir les deux solutions ↑</a>
       </div>
     </footer>
+    <dialog id="schema-modal" aria-labelledby="titre-schema">
+      <section id="fonctionnement" aria-labelledby="titre-schema">
+        <div class="schema-head">
+          <div>
+            <p class="rubric">Solution 2 · Simulation interactive</p>
+            <h2 id="titre-schema">Du téléphone à la pompe</h2>
+          </div>
+          <form method="dialog">
+            <button type="submit" autofocus aria-label="Fermer le schéma">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <p class="task">
+          Le boîtier Caléo serait placé <strong>sous le capot de la pompe</strong>. Il recevrait vos réglages
+          par le Wi-Fi de la maison, sans passer par Internet.
+        </p>
+        <div class="schema">
+          <div class="garden" aria-hidden="true">
+            <img src="projet/jardin.svg" width="1000" height="300" alt="" />
+            <noscript>
+              <span class="display">28°</span>
+              <span class="inside">Caléo<span> sous le capot</span></span>
+              <div class="link wifi"><span>Wi-Fi</span></div>
+              <div class="link wire"><span>Câble</span></div>
+              <span class="probe">?</span>
+            </noscript>
+          </div>
+          <noscript>
+            <div class="protocol">
+              <span
+                ><strong>Protocole à l’étude.</strong> Les messages à échanger avec la pompe restent à
+                identifier.</span
+              >
+            </div>
+          </noscript>
+          <div class="walkthrough">
+            <div role="status" aria-atomic="true">
+              <h3>Et si on demandait 28&nbsp;°C&nbsp;?</h3>
+              <p>
+                La consigne va du téléphone à la pompe. La mesure fait le chemin inverse.<span hidden>
+                  Essayez aussi de couper le Wi-Fi.</span
+                >
+              </p>
+            </div>
+            <div class="schema-actions" hidden>
+              <button type="button" class="advance">
+                <span>Demander 28 °C</span> <b aria-hidden="true">→</b>
+              </button>
+              <button type="button" class="connection">Couper le Wi-Fi</button>
+            </div>
+          </div>
+        </div>
+        <p class="limits">
+          Schéma non à l’échelle. Le connecteur et la réception Wi-Fi sous le capot, à environ 30&nbsp;m de la
+          maison, restent à vérifier.
+        </p>
+        <div class="try-mobile">
+          <p>
+            Dans la démo, validez votre consigne puis ouvrez «&nbsp;Schéma&nbsp;» pour suivre votre propre
+            réglage.
+          </p>
+          <a class="button" href="mobile/">Essayer sur téléphone <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </dialog>
   </body>
 </html>

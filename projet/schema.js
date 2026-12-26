@@ -126,3 +126,41 @@ function caleoDiagram(diagram) {
   find('.walkthrough p span').hidden = false;
   find('.schema-actions').hidden = false;
 })();
+
+// La carte, le menu, la FAQ et les liens déjà partagés ouvrent la même fenêtre.
+(() => {
+  const modal = document.querySelector('#schema-modal');
+  if (!modal) return;
+  const hash = '#fonctionnement';
+  function syncModal() {
+    if (location.hash === hash) {
+      if (!modal.open) {
+        modal.showModal();
+        modal.scrollTop = 0;
+      }
+    } else if (modal.open) modal.close();
+  }
+  document.querySelectorAll(`a[href="${hash}"]`).forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({ schema: true }, '', hash);
+      syncModal();
+    });
+  });
+  modal.addEventListener('click', (event) => {
+    if (event.target !== modal) return;
+    const { left, right, top, bottom } = modal.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom)
+      modal.close();
+  });
+  modal.addEventListener('close', () => {
+    if (location.hash !== hash) return;
+    // Sur un lien direct, ne jamais renvoyer le visiteur sur le site précédent.
+    if (history.state?.schema) history.back();
+    else history.replaceState(null, '', location.href.split('#')[0]);
+  });
+  window.addEventListener('hashchange', syncModal);
+  // Attendre que le navigateur ait traité l’ancre avant de donner le focus à la fenêtre.
+  window.addEventListener('pageshow', () => requestAnimationFrame(syncModal));
+})();

@@ -4,7 +4,7 @@
 
 Caléo explore deux façons de régler la température de l’eau, de programmer le chauffage et de réduire le bruit en soirée, tout en conservant la pompe à chaleur et ses sécurités d’origine.
 
-**[Comparer les deux interfaces et découvrir la démarche](https://edikabe.github.io/caleo/)**
+**[L’écran ne répond plus ? Deux façons de reprendre la main](https://edikabe.github.io/caleo/)**
 
 | Démonstration | Usage visé |
 | --- | --- |
@@ -13,7 +13,7 @@ Caléo explore deux façons de régler la température de l’eau, de programmer
 
 **Pour essayer :** l’eau est à 26 °C. La température souhaitée, appelée « consigne », est de 27,5 °C. Appuyez sur **+**, puis validez. La consigne passe à 28 °C, pas la température mesurée. Rechargez la page pour recommencer.
 
-**[Du téléphone à la pompe · Schéma interactif](https://edikabe.github.io/caleo/#fonctionnement)** — Le petit boîtier Caléo serait intégré à la pompe, sous le capot. Suivez la consigne par Wi-Fi, puis par câble jusqu’au connecteur de la pompe. Le connecteur est illustratif et le protocole de communication reste à comprendre. Dans la démo mobile, **Schéma** reprend votre dernière consigne validée, sans modifier vos réglages.
+**[Du téléphone à la pompe · Schéma interactif](https://edikabe.github.io/caleo/#fonctionnement)** — Depuis la solution 2, **Voir le schéma** ouvre une fenêtre dédiée. Le petit boîtier Caléo serait intégré à la pompe, sous le capot. Suivez la consigne par Wi-Fi, puis par câble jusqu’au connecteur de la pompe. Le connecteur est illustratif et le protocole de communication reste à comprendre. Dans la démo mobile, **Schéma** reprend votre dernière consigne validée, sans modifier vos réglages.
 
 ## État du projet
 
