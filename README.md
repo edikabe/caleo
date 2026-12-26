@@ -11,7 +11,7 @@ Caléo explore deux façons de régler la température de l’eau, de programmer
 | [1. Écran tactile](https://edikabe.github.io/caleo/ecran/) | Régler la température directement sur la pompe, sans téléphone ni Wi-Fi. |
 | [2. Pilotage sur téléphone](https://edikabe.github.io/caleo/mobile/) | Consulter les mesures et programmer le mode silencieux depuis la maison, sans installer d’application. |
 
-**Pour essayer :** sur l’écran tactile, appuyez d’abord sur **Déverrouiller**, saisissez le code de démo **123456** et validez. Le code est affiché pour l’essai. L’écran se verrouille de nouveau au rechargement ou avec **Recommencer**. La démo téléphone s’ouvre directement.
+**Pour essayer :** sur l’écran tactile, appuyez d’abord sur **Déverrouiller**, saisissez le code de démo **1234** et validez. Le code est affiché pour l’essai. L’écran se verrouille de nouveau au rechargement ou avec **Recommencer**. La démo téléphone s’ouvre directement.
 
 **Verrouillage de l’écran tactile :** dans **Menu → Verrouillage auto** (ou **Réglages** en style Classique), choisissez de 1 à 10 minutes d’inactivité ou **Désactivé**. Le choix s’applique immédiatement. Le verrouillage conserve les réglages validés, sans arrêter la pompe simulée. Recharger la page ou choisir **Recommencer** rétablit le délai de 1 minute.
 
